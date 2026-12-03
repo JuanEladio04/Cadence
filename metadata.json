@@ -1,0 +1,6 @@
+{
+  "name": "Mi almanaque de publicaciones",
+  "description": "App web para planificar publicaciones en redes sociales por ciclos de 4 semanas, gestionar tareas y seguir indicadores.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
