@@ -64,7 +64,7 @@ export const EXCEL_RECOGNITION_VALUE = 'Mi almanaque de publicaciones';
 
 export const TEXTOS = {
   // General
-  G_NOMBRE: 'Mi almanaque de publicaciones',
+  G_NOMBRE: 'Cadence',
   G_FRANJA:
     'Lo que escribes se guarda solo en este navegador. Al acabar, pulsa Descargar mi calendario y guarda el archivo en tu carpeta.',
   G_ERROR_GUARDAR:
@@ -179,7 +179,7 @@ export const TEXTOS = {
   E_FRANJA_ABRIR: 'La última vez hiciste cambios que no descargaste. Descárgalos ahora.',
   E_CARGAR: 'Cargar mi calendario',
   E_CARGAR_CONFIRMA: 'Esto sustituye lo que tienes ahora en la app. ¿Seguimos?',
-  E_NO_ES_DE_LA_APP: 'Este archivo no es de Mi almanaque de publicaciones.',
+  E_NO_ES_DE_LA_APP: 'Este archivo no es de Cadence.',
   E_DESCARGAR_ANTES: 'Descargar antes',
   E_SEGUIR_SIN: 'Seguir sin descargar',
   E_CERO: 'Empezar de cero',
@@ -419,8 +419,8 @@ export function formatHResumen(
   if (invalidos > 0) {
     parts.push(
       invalidos === 1
-        ? '1 archivo no es de Mi almanaque de publicaciones.'
-        : `${invalidos} archivos no son de Mi almanaque de publicaciones.`
+        ? '1 archivo no es de Cadence.'
+        : `${invalidos} archivos no son de Cadence.`
     );
   }
   return parts.join(' ');

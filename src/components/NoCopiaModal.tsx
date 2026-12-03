@@ -32,7 +32,7 @@ export default function NoCopiaModal({ text, isTop = true, onClose }: NoCopiaMod
           <button
             type="button"
             onClick={onClose}
-            className="min-h-[44px] px-5 py-2 rounded-lg bg-[#005448] text-white text-sm font-semibold hover:bg-[#004238] transition-colors"
+            className="min-h-[44px] px-5 py-2 rounded-lg bg-[#1e1d1b] text-[#fbfaf7] text-sm font-semibold hover:bg-[#2e2c29] transition-colors"
           >
             {TEXTOS.H_CERRAR}
           </button>
@@ -45,7 +45,7 @@ export default function NoCopiaModal({ text, isTop = true, onClose }: NoCopiaMod
         rows={12}
         value={text}
         onFocus={(e) => e.currentTarget.select()}
-        className="w-full px-3 py-2.5 rounded-lg border border-[#B5C6BF] text-sm text-[#14201E] bg-[#FAFDFC] font-mono focus:border-[#005448]"
+        className="w-full px-3 py-2.5 rounded-lg border border-[#a39c8e] text-sm text-[#121212] bg-white font-mono focus:border-[#b8913f]"
       />
     </PanelShell>
   );

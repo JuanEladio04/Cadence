@@ -80,7 +80,6 @@ export default function ArrancadosModal({
       anadidos += 1;
     }
 
-    // Fin de la cola
     setImportSession(null);
     const msg = formatHResumen(
       anadidos,
@@ -152,7 +151,7 @@ export default function ArrancadosModal({
             <button
               type="button"
               onClick={onClose}
-              className="min-h-[44px] px-5 py-2 rounded-lg bg-[#005448] text-white text-sm font-semibold hover:bg-[#004238] transition-colors"
+              className="min-h-[44px] px-5 py-2 rounded-lg bg-[#1e1d1b] text-[#fbfaf7] text-sm font-semibold hover:bg-[#2e2c29] transition-colors"
             >
               {TEXTOS.H_CERRAR}
             </button>
@@ -171,9 +170,9 @@ export default function ArrancadosModal({
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="min-h-[44px] px-4 py-2 rounded-lg border border-[#005448] bg-white text-sm font-semibold text-[#005448] hover:bg-[#EDF3F0] transition-colors inline-flex items-center gap-2"
+            className="min-h-[44px] px-4 py-2 rounded-lg border border-[#b8913f] bg-[#fbfaf7] text-sm font-semibold text-[#121212] hover:bg-[#ede6d8] transition-colors inline-flex items-center gap-2"
           >
-            <Upload className="w-4 h-4 shrink-0" />
+            <Upload className="w-4 h-4 shrink-0 text-[#b8913f]" />
             <span>{TEXTOS.H_AÑADIR}</span>
           </button>
 
@@ -181,27 +180,27 @@ export default function ArrancadosModal({
             type="button"
             disabled={arrancados.length === 0}
             onClick={onOpenComparar}
-            className="min-h-[44px] px-4 py-2 rounded-lg border border-[#CBD7D2] bg-white text-sm font-semibold text-[#14201E] hover:bg-[#F3F8F6] disabled:opacity-45 disabled:cursor-not-allowed transition-colors inline-flex items-center gap-2"
+            className="min-h-[44px] px-4 py-2 rounded-lg border border-[#dcd2bf] bg-white text-sm font-semibold text-[#121212] hover:bg-[#ede6d8] disabled:opacity-45 disabled:cursor-not-allowed transition-colors inline-flex items-center gap-2"
           >
-            <BarChart3 className="w-4 h-4 shrink-0" />
+            <BarChart3 className="w-4 h-4 shrink-0 text-[#5e5a52]" />
             <span>{TEXTOS.H_COMPARAR}</span>
           </button>
         </div>
 
         {isCurrentNotice && (
-          <div className="rounded-lg border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-sm text-amber-900">
+          <div className="rounded-lg border border-[#b8913f] bg-[#d4b46a]/20 px-3.5 py-2.5 text-sm text-[#121212]">
             {TEXTOS.H_ES_EL_ACTUAL}
           </div>
         )}
 
         {summaryText && (
-          <div className="rounded-lg border border-emerald-300 bg-emerald-50 px-3.5 py-2.5 text-sm text-emerald-950">
+          <div className="rounded-lg border border-[#b8913f] bg-[#ede6d8] px-3.5 py-2.5 text-sm text-[#121212]">
             {summaryText}
           </div>
         )}
 
         {arrancados.length === 0 ? (
-          <p className="text-sm text-[#4A5D58] py-4">{TEXTOS.H_VACIO}</p>
+          <p className="text-sm text-[#5e5a52] py-4">{TEXTOS.H_VACIO}</p>
         ) : (
           <div className="space-y-2.5">
             {arrancados.map((item) => {
@@ -217,30 +216,32 @@ export default function ArrancadosModal({
               return (
                 <div
                   key={item.id}
-                  className="rounded-xl border border-[#DCE4E0] bg-[#FAFDFC] p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                  className="rounded-xl border border-[#dcd2bf] bg-white p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                 >
-                  <p className="text-sm font-medium text-[#14201E]">{filaText}</p>
+                  <p className="text-sm font-medium text-[#121212] break-words min-w-0">
+                    {filaText}
+                  </p>
                   <div className="flex flex-wrap items-center gap-2 shrink-0">
                     <button
                       type="button"
                       onClick={() => onViewArrancado(item)}
-                      className="min-h-[44px] px-3.5 py-2 rounded-lg bg-[#005448] text-white text-sm font-semibold hover:bg-[#004238] transition-colors inline-flex items-center gap-1.5"
+                      className="min-h-[44px] px-3.5 py-2 rounded-lg bg-[#1e1d1b] text-[#fbfaf7] text-sm font-semibold hover:bg-[#2e2c29] transition-colors inline-flex items-center gap-1.5"
                     >
-                      <Eye className="w-4 h-4 shrink-0" />
+                      <Eye className="w-4 h-4 shrink-0 text-[#d4b46a]" />
                       <span>{TEXTOS.H_VER}</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => exportStateToExcel(item.datos)}
-                      className="min-h-[44px] px-3.5 py-2 rounded-lg border border-[#CBD7D2] bg-white text-sm font-medium text-[#14201E] hover:bg-[#F3F8F6] transition-colors inline-flex items-center gap-1.5"
+                      className="min-h-[44px] px-3.5 py-2 rounded-lg border border-[#dcd2bf] bg-[#fbfaf7] text-sm font-medium text-[#121212] hover:bg-[#ede6d8] transition-colors inline-flex items-center gap-1.5"
                     >
-                      <Download className="w-4 h-4 shrink-0" />
+                      <Download className="w-4 h-4 shrink-0 text-[#5e5a52]" />
                       <span>{TEXTOS.H_DESCARGAR}</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => setConfirmDelete(item)}
-                      className="min-h-[44px] px-3.5 py-2 rounded-lg border border-[#CBD7D2] bg-white text-sm font-medium text-red-700 hover:bg-red-50 transition-colors inline-flex items-center gap-1.5"
+                      className="min-h-[44px] px-3.5 py-2 rounded-lg border border-[#dcd2bf] bg-[#fbfaf7] text-sm font-medium text-red-700 hover:bg-red-50 transition-colors inline-flex items-center gap-1.5"
                     >
                       <Trash2 className="w-4 h-4 shrink-0" />
                       <span>{TEXTOS.H_QUITAR}</span>

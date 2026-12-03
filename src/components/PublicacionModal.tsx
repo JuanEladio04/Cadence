@@ -96,7 +96,7 @@ export default function PublicacionModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="min-h-[44px] px-5 py-2 rounded-lg bg-[#005448] text-white text-sm font-semibold hover:bg-[#004238] transition-colors"
+                className="min-h-[44px] px-5 py-2 rounded-lg bg-[#1e1d1b] text-[#fbfaf7] text-sm font-semibold hover:bg-[#2e2c29] transition-colors"
               >
                 {TEXTOS.H_CERRAR}
               </button>
@@ -106,7 +106,7 @@ export default function PublicacionModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="min-h-[44px] px-4 py-2 rounded-lg border border-[#CBD7D2] bg-white text-sm font-medium text-[#14201E] hover:bg-[#F3F8F6] transition-colors"
+                className="min-h-[44px] px-4 py-2 rounded-lg border border-[#dcd2bf] bg-[#fbfaf7] text-sm font-medium text-[#121212] hover:bg-[#ede6d8] transition-colors"
               >
                 {TEXTOS.C_CANCELAR}
               </button>
@@ -114,7 +114,7 @@ export default function PublicacionModal({
                 <button
                   type="button"
                   onClick={() => onSave(draft, false, nextCodigo)}
-                  className="min-h-[44px] px-4 py-2 rounded-lg border border-[#005448] bg-white text-sm font-semibold text-[#005448] hover:bg-[#EDF3F0] transition-colors"
+                  className="min-h-[44px] px-4 py-2 rounded-lg border border-[#b8913f] bg-[#fbfaf7] text-sm font-semibold text-[#121212] hover:bg-[#ede6d8] transition-colors"
                 >
                   {TEXTOS.C_GUARDAR_SIGUIENTE}
                 </button>
@@ -122,7 +122,7 @@ export default function PublicacionModal({
               <button
                 type="button"
                 onClick={() => onSave(draft, true)}
-                className="min-h-[44px] px-5 py-2 rounded-lg bg-[#005448] text-white text-sm font-semibold hover:bg-[#004238] transition-colors"
+                className="min-h-[44px] px-5 py-2 rounded-lg bg-[#1e1d1b] text-[#fbfaf7] text-sm font-semibold hover:bg-[#2e2c29] transition-colors"
               >
                 {TEXTOS.C_GUARDAR}
               </button>
@@ -189,7 +189,7 @@ export default function PublicacionModal({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label htmlFor="pub-hora" className="block text-sm font-semibold text-[#14201E]">
+              <label htmlFor="pub-hora" className="block text-sm font-semibold text-[#121212]">
                 Hora prevista
               </label>
               <input
@@ -199,12 +199,12 @@ export default function PublicacionModal({
                 placeholder="21:00"
                 value={draft.horaPrevista}
                 onChange={(e) => setDraft((d) => ({ ...d, horaPrevista: e.target.value }))}
-                className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-[#B5C6BF] text-base text-[#14201E] bg-white disabled:bg-[#F3F6F5] disabled:text-[#4A5D58] focus:border-[#005448]"
+                className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-[#a39c8e] text-base text-[#121212] bg-white disabled:bg-[#ede6d8]/50 disabled:text-[#5e5a52] focus:border-[#b8913f]"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="pub-fecha-imp" className="block text-sm font-semibold text-[#14201E]">
+              <label htmlFor="pub-fecha-imp" className="block text-sm font-semibold text-[#121212]">
                 Fecha que importa
               </label>
               <input
@@ -213,13 +213,13 @@ export default function PublicacionModal({
                 disabled={readOnly}
                 value={draft.fechaImportante}
                 onChange={(e) => setDraft((d) => ({ ...d, fechaImportante: e.target.value }))}
-                className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-[#B5C6BF] text-base text-[#14201E] bg-white disabled:bg-[#F3F6F5] disabled:text-[#4A5D58] focus:border-[#005448]"
+                className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-[#a39c8e] text-base text-[#121212] bg-white disabled:bg-[#ede6d8]/50 disabled:text-[#5e5a52] focus:border-[#b8913f]"
               />
             </div>
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="pub-tema" className="block text-sm font-semibold text-[#14201E]">
+            <label htmlFor="pub-tema" className="block text-sm font-semibold text-[#121212]">
               Tema o pieza
             </label>
             <textarea
@@ -228,12 +228,12 @@ export default function PublicacionModal({
               disabled={readOnly}
               value={draft.tema}
               onChange={(e) => setDraft((d) => ({ ...d, tema: e.target.value }))}
-              className="w-full px-3 py-2.5 rounded-lg border border-[#B5C6BF] text-base text-[#14201E] bg-white disabled:bg-[#F3F6F5] disabled:text-[#4A5D58] focus:border-[#005448]"
+              className="w-full px-3 py-2.5 rounded-lg border border-[#a39c8e] text-base text-[#121212] bg-white disabled:bg-[#ede6d8]/50 disabled:text-[#5e5a52] focus:border-[#b8913f]"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="pub-biblioteca" className="block text-sm font-semibold text-[#14201E]">
+            <label htmlFor="pub-biblioteca" className="block text-sm font-semibold text-[#121212]">
               Dónde está (biblioteca)
             </label>
             <input
@@ -242,7 +242,7 @@ export default function PublicacionModal({
               disabled={readOnly}
               value={draft.dondeEsta}
               onChange={(e) => setDraft((d) => ({ ...d, dondeEsta: e.target.value }))}
-              className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-[#B5C6BF] text-base text-[#14201E] bg-white disabled:bg-[#F3F6F5] disabled:text-[#4A5D58] focus:border-[#005448]"
+              className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-[#a39c8e] text-base text-[#121212] bg-white disabled:bg-[#ede6d8]/50 disabled:text-[#5e5a52] focus:border-[#b8913f]"
             />
           </div>
 
@@ -254,7 +254,7 @@ export default function PublicacionModal({
                   type="button"
                   disabled={!canCreateTaskOrAI}
                   onClick={() => onCreateTaskFromPub(draft)}
-                  className="min-h-[44px] px-4 py-2 rounded-lg border border-[#005448] bg-white text-sm font-semibold text-[#005448] hover:bg-[#EDF3F0] disabled:opacity-45 disabled:cursor-not-allowed transition-colors"
+                  className="min-h-[44px] px-4 py-2 rounded-lg border border-[#b8913f] bg-[#fbfaf7] text-sm font-semibold text-[#121212] hover:bg-[#ede6d8] disabled:opacity-45 disabled:cursor-not-allowed transition-colors"
                 >
                   {TEXTOS.C_CREAR_TAREA}
                 </button>
@@ -262,7 +262,7 @@ export default function PublicacionModal({
                   type="button"
                   disabled={!huecoTieneAlgo(draft)}
                   onClick={() => onRepeatInOtherWeeks(draft)}
-                  className="min-h-[44px] px-4 py-2 rounded-lg border border-[#005448] bg-white text-sm font-semibold text-[#005448] hover:bg-[#EDF3F0] disabled:opacity-45 disabled:cursor-not-allowed transition-colors"
+                  className="min-h-[44px] px-4 py-2 rounded-lg border border-[#b8913f] bg-[#fbfaf7] text-sm font-semibold text-[#121212] hover:bg-[#ede6d8] disabled:opacity-45 disabled:cursor-not-allowed transition-colors"
                 >
                   {TEXTOS.C_REPETIR}
                 </button>
@@ -272,7 +272,7 @@ export default function PublicacionModal({
               type="button"
               disabled={!canCreateTaskOrAI}
               onClick={() => onCopyForAI(draft)}
-              className="min-h-[44px] px-4 py-2 rounded-lg border border-[#005448] bg-white text-sm font-semibold text-[#005448] hover:bg-[#EDF3F0] disabled:opacity-45 disabled:cursor-not-allowed transition-colors"
+              className="min-h-[44px] px-4 py-2 rounded-lg border border-[#b8913f] bg-[#fbfaf7] text-sm font-semibold text-[#121212] hover:bg-[#ede6d8] disabled:opacity-45 disabled:cursor-not-allowed transition-colors"
             >
               {TEXTOS.IA_PUBLICACION}
             </button>
@@ -280,11 +280,11 @@ export default function PublicacionModal({
 
           {/* Vaciar este día (discreto) */}
           {!readOnly && hasAnything && (
-            <div className="pt-2 border-t border-[#EDF2EF]">
+            <div className="pt-2 border-t border-[#dcd2bf]">
               <button
                 type="button"
                 onClick={handleVaciarClick}
-                className="min-h-[44px] px-3 py-2 rounded-lg text-sm font-medium text-[#6B7A75] hover:text-red-700 hover:bg-red-50 transition-colors"
+                className="min-h-[44px] px-3 py-2 rounded-lg text-sm font-medium text-[#5e5a52] hover:text-red-700 hover:bg-red-50 transition-colors"
               >
                 {TEXTOS.C_VACIAR}
               </button>

@@ -68,7 +68,7 @@ export default function PrimerosPasosModal({
           <button
             type="submit"
             form="primeros-pasos-form"
-            className="min-h-[44px] px-6 py-2.5 rounded-lg bg-[#005448] text-white text-sm font-semibold hover:bg-[#004238] transition-colors"
+            className="min-h-[44px] px-6 py-2.5 rounded-lg bg-[#1e1d1b] text-[#fbfaf7] text-sm font-semibold hover:bg-[#2e2c29] transition-colors"
           >
             {TEXTOS.PP_BOTON}
           </button>
@@ -77,7 +77,7 @@ export default function PrimerosPasosModal({
     >
       <form id="primeros-pasos-form" onSubmit={handleSubmit} className="space-y-4">
         <div className="space-y-1.5">
-          <label htmlFor="pp-proyecto" className="block text-sm font-semibold text-[#14201E]">
+          <label htmlFor="pp-proyecto" className="block text-sm font-semibold text-[#121212]">
             {TEXTOS.MD_PROYECTO}
           </label>
           <input
@@ -85,12 +85,12 @@ export default function PrimerosPasosModal({
             type="text"
             value={proyecto}
             onChange={(e) => setProyecto(e.target.value)}
-            className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-[#B5C6BF] text-base text-[#14201E] bg-white focus:border-[#005448]"
+            className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-[#a39c8e] text-base text-[#121212] bg-white focus:border-[#b8913f]"
           />
         </div>
 
         <div className="space-y-1.5">
-          <label htmlFor="pp-tiempo" className="block text-sm font-semibold text-[#14201E]">
+          <label htmlFor="pp-tiempo" className="block text-sm font-semibold text-[#121212]">
             {TEXTOS.MD_TIEMPO}
           </label>
           <input
@@ -98,12 +98,12 @@ export default function PrimerosPasosModal({
             type="text"
             value={tiempo}
             onChange={(e) => setTiempo(e.target.value)}
-            className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-[#B5C6BF] text-base text-[#14201E] bg-white focus:border-[#005448]"
+            className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-[#a39c8e] text-base text-[#121212] bg-white focus:border-[#b8913f]"
           />
         </div>
 
         <div className="space-y-1.5">
-          <label htmlFor="pp-frecuencia" className="block text-sm font-semibold text-[#14201E]">
+          <label htmlFor="pp-frecuencia" className="block text-sm font-semibold text-[#121212]">
             {TEXTOS.MD_FRECUENCIA}
           </label>
           <input
@@ -114,12 +114,12 @@ export default function PrimerosPasosModal({
             step={1}
             value={frecuenciaStr}
             onChange={(e) => setFrecuenciaStr(e.target.value)}
-            className="w-full sm:w-40 min-h-[44px] px-3 py-2 rounded-lg border border-[#B5C6BF] text-base text-[#14201E] bg-white tabular-nums focus:border-[#005448]"
+            className="w-full sm:w-40 min-h-[44px] px-3 py-2 rounded-lg border border-[#a39c8e] text-base text-[#121212] bg-white tabular-nums focus:border-[#b8913f]"
           />
         </div>
 
         <div className="space-y-1.5">
-          <label htmlFor="pp-lunes" className="block text-sm font-semibold text-[#14201E]">
+          <label htmlFor="pp-lunes" className="block text-sm font-semibold text-[#121212]">
             {TEXTOS.MD_LUNES}
           </label>
           <div className="flex flex-wrap items-center gap-3">
@@ -130,15 +130,15 @@ export default function PrimerosPasosModal({
               step={7}
               value={lunesInicio}
               onChange={(e) => handleLunesChange(e.target.value)}
-              className="min-h-[44px] px-3 py-2 rounded-lg border border-[#B5C6BF] text-base text-[#14201E] bg-white tabular-nums focus:border-[#005448]"
+              className="min-h-[44px] px-3 py-2 rounded-lg border border-[#a39c8e] text-base text-[#121212] bg-white tabular-nums focus:border-[#b8913f]"
             />
             {lunesInicio && isMondayISO(lunesInicio) && (
-              <span className="text-sm text-[#4A5D58]">
+              <span className="text-sm text-[#5e5a52]">
                 Lunes {formatShortDateEs(lunesInicio)}
               </span>
             )}
           </div>
-          {lunesError && <p className="text-sm text-amber-800">{lunesError}</p>}
+          {lunesError && <p className="text-sm text-red-700">{lunesError}</p>}
         </div>
       </form>
     </PanelShell>

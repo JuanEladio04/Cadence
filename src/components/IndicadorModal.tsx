@@ -52,7 +52,7 @@ export default function IndicadorModal({
             <button
               type="button"
               onClick={onClose}
-              className="min-h-[44px] px-5 py-2 rounded-lg bg-[#005448] text-white text-sm font-semibold hover:bg-[#004238] transition-colors"
+              className="min-h-[44px] px-5 py-2 rounded-lg bg-[#1e1d1b] text-[#fbfaf7] text-sm font-semibold hover:bg-[#2e2c29] transition-colors"
             >
               {TEXTOS.H_CERRAR}
             </button>
@@ -62,14 +62,14 @@ export default function IndicadorModal({
             <button
               type="button"
               onClick={onClose}
-              className="min-h-[44px] px-4 py-2 rounded-lg border border-[#CBD7D2] bg-white text-sm font-medium text-[#14201E] hover:bg-[#F3F8F6] transition-colors"
+              className="min-h-[44px] px-4 py-2 rounded-lg border border-[#dcd2bf] bg-[#fbfaf7] text-sm font-medium text-[#121212] hover:bg-[#ede6d8] transition-colors"
             >
               {TEXTOS.C_CANCELAR}
             </button>
             <button
               type="button"
               onClick={() => onSave(index, draft)}
-              className="min-h-[44px] px-5 py-2 rounded-lg bg-[#005448] text-white text-sm font-semibold hover:bg-[#004238] transition-colors"
+              className="min-h-[44px] px-5 py-2 rounded-lg bg-[#1e1d1b] text-[#fbfaf7] text-sm font-semibold hover:bg-[#2e2c29] transition-colors"
             >
               {TEXTOS.C_GUARDAR}
             </button>
@@ -79,7 +79,7 @@ export default function IndicadorModal({
     >
       <div className="space-y-5">
         <div className="space-y-1.5">
-          <label htmlFor="ind-nombre" className="block text-sm font-semibold text-[#14201E]">
+          <label htmlFor="ind-nombre" className="block text-sm font-semibold text-[#121212]">
             Indicador
           </label>
           <input
@@ -88,7 +88,7 @@ export default function IndicadorModal({
             disabled={readOnly}
             value={draft.indicador}
             onChange={(e) => setDraft((d) => ({ ...d, indicador: e.target.value }))}
-            className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-[#B5C6BF] text-base text-[#14201E] bg-white disabled:bg-[#F3F6F5] focus:border-[#005448]"
+            className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-[#a39c8e] text-base text-[#121212] bg-white disabled:bg-[#ede6d8]/50 focus:border-[#b8913f]"
           />
         </div>
 
@@ -111,7 +111,7 @@ export default function IndicadorModal({
         />
 
         <div className="space-y-1.5">
-          <label htmlFor="ind-donde" className="block text-sm font-semibold text-[#14201E]">
+          <label htmlFor="ind-donde" className="block text-sm font-semibold text-[#121212]">
             Dónde lo miro o lo apunto
           </label>
           <input
@@ -120,7 +120,7 @@ export default function IndicadorModal({
             disabled={readOnly}
             value={draft.dondeLoMiro}
             onChange={(e) => setDraft((d) => ({ ...d, dondeLoMiro: e.target.value }))}
-            className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-[#B5C6BF] text-base text-[#14201E] bg-white disabled:bg-[#F3F6F5] focus:border-[#005448]"
+            className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-[#a39c8e] text-base text-[#121212] bg-white disabled:bg-[#ede6d8]/50 focus:border-[#b8913f]"
           />
         </div>
 
@@ -136,7 +136,7 @@ export default function IndicadorModal({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-1.5">
-            <label htmlFor="ind-partida" className="block text-sm font-semibold text-[#14201E]">
+            <label htmlFor="ind-partida" className="block text-sm font-semibold text-[#121212]">
               Punto de partida
             </label>
             <input
@@ -146,12 +146,12 @@ export default function IndicadorModal({
               placeholder="no lo sé"
               value={draft.puntoDePartida}
               onChange={(e) => setDraft((d) => ({ ...d, puntoDePartida: e.target.value }))}
-              className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-[#B5C6BF] text-base text-[#14201E] bg-white disabled:bg-[#F3F6F5] focus:border-[#005448]"
+              className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-[#a39c8e] text-base text-[#121212] bg-white disabled:bg-[#ede6d8]/50 focus:border-[#b8913f]"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="ind-meta" className="block text-sm font-semibold text-[#14201E]">
+            <label htmlFor="ind-meta" className="block text-sm font-semibold text-[#121212]">
               Meta
             </label>
             <input
@@ -160,7 +160,7 @@ export default function IndicadorModal({
               disabled={readOnly}
               value={draft.meta}
               onChange={(e) => setDraft((d) => ({ ...d, meta: e.target.value }))}
-              className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-[#B5C6BF] text-base text-[#14201E] bg-white disabled:bg-[#F3F6F5] focus:border-[#005448]"
+              className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-[#a39c8e] text-base text-[#121212] bg-white disabled:bg-[#ede6d8]/50 focus:border-[#b8913f]"
             />
           </div>
         </div>
@@ -172,7 +172,7 @@ export default function IndicadorModal({
               <div key={s} className="space-y-1">
                 <label
                   htmlFor={`ind-sem-${s}`}
-                  className="block text-sm font-semibold text-[#14201E]"
+                  className="block text-sm font-semibold text-[#121212]"
                 >
                   Semana {s}
                 </label>
@@ -182,9 +182,9 @@ export default function IndicadorModal({
                   disabled={readOnly}
                   value={draft[key]}
                   onChange={(e) => setDraft((d) => ({ ...d, [key]: e.target.value }))}
-                  className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-[#B5C6BF] text-base text-[#14201E] bg-white tabular-nums disabled:bg-[#F3F6F5] focus:border-[#005448]"
+                  className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-[#a39c8e] text-base text-[#121212] bg-white tabular-nums disabled:bg-[#ede6d8]/50 focus:border-[#b8913f]"
                 />
-                <p className="text-xs text-[#4A5D58] tabular-nums">{fechasSemanas[s]}</p>
+                <p className="text-xs text-[#5e5a52] tabular-nums">{fechasSemanas[s]}</p>
               </div>
             );
           })}

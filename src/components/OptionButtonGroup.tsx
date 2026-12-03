@@ -68,7 +68,7 @@ export default function OptionButtonGroup({
       <div className="flex items-center justify-between gap-2">
         <span
           className={`text-sm font-semibold ${
-            errorHighlight ? 'text-amber-800' : 'text-[#14201E]'
+            errorHighlight ? 'text-[#8c671f]' : 'text-[#121212]'
           }`}
         >
           {label}
@@ -85,10 +85,10 @@ export default function OptionButtonGroup({
               disabled={disabled}
               aria-pressed={selected}
               onClick={() => handleToggle(opt)}
-              className={`min-h-[44px] px-4 py-2 rounded-lg text-sm font-medium border transition-colors whitespace-nowrap shrink-0 ${
+              className={`min-h-[44px] max-w-full px-4 py-2 rounded-lg text-sm font-medium border transition-colors text-left break-words ${
                 selected
-                  ? 'bg-[#005448] text-white border-[#005448]'
-                  : 'bg-white text-[#14201E] border-[#CBD7D2] hover:border-[#005448]/60 hover:bg-[#F3F8F6]'
+                  ? 'bg-[#1e1d1b] text-[#fbfaf7] border-[#b8913f]'
+                  : 'bg-[#fbfaf7] text-[#121212] border-[#dcd2bf] hover:border-[#b8913f] hover:bg-[#ede6d8]'
               } disabled:opacity-70 disabled:cursor-default`}
             >
               {opt}
@@ -106,8 +106,8 @@ export default function OptionButtonGroup({
             }}
             className={`min-h-[44px] px-4 py-2 rounded-lg text-sm font-medium border transition-colors whitespace-nowrap shrink-0 ${
               showCustomInput
-                ? 'bg-[#EDF3F0] text-[#005448] border-[#005448]'
-                : 'bg-white text-[#4A5D58] border-dashed border-[#B5C6BF] hover:border-[#005448]/60 hover:text-[#005448]'
+                ? 'bg-[#ede6d8] text-[#121212] border-[#b8913f]'
+                : 'bg-[#fbfaf7] text-[#5e5a52] border-dashed border-[#a39c8e] hover:border-[#b8913f] hover:text-[#121212]'
             }`}
           >
             {otherLabel}
@@ -130,13 +130,13 @@ export default function OptionButtonGroup({
             }}
             placeholder={customPlaceholder}
             aria-label={customPlaceholder || otherLabel}
-            className="flex-1 min-h-[44px] px-3 py-2 rounded-lg border border-[#B5C6BF] text-base text-[#14201E] bg-white focus:border-[#005448]"
+            className="flex-1 min-h-[44px] px-3 py-2 rounded-lg border border-[#a39c8e] text-base text-[#121212] bg-white focus:border-[#b8913f]"
             autoFocus
           />
           <button
             type="button"
             onClick={handleAddCustomSubmit}
-            className="min-h-[44px] px-4 py-2 rounded-lg bg-[#005448] text-white text-sm font-semibold hover:bg-[#004238] transition-colors whitespace-nowrap shrink-0"
+            className="min-h-[44px] px-4 py-2 rounded-lg bg-[#1e1d1b] text-[#fbfaf7] text-sm font-semibold hover:bg-[#2e2c29] transition-colors whitespace-nowrap shrink-0"
           >
             {TEXTOS.O_ANADIR}
           </button>
@@ -144,17 +144,17 @@ export default function OptionButtonGroup({
       )}
 
       {duplicateMsg && (
-        <p className="text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-md px-3 py-1.5">
+        <p className="text-sm text-[#121212] bg-[#d4b46a]/25 border border-[#b8913f] rounded-md px-3 py-1.5">
           {duplicateMsg}
         </p>
       )}
 
       {helpTextMap && (
-        <div className="space-y-1 pt-0.5 text-xs text-[#4A5D58]">
+        <div className="space-y-1 pt-0.5 text-xs text-[#5e5a52]">
           {options.map((opt) =>
             helpTextMap[opt] ? (
               <p key={opt}>
-                <span className="font-semibold text-[#2E3F3B]">{opt}:</span> {helpTextMap[opt]}
+                <span className="font-semibold text-[#1e1d1b]">{opt}:</span> {helpTextMap[opt]}
               </p>
             ) : null
           )}

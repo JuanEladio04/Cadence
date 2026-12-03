@@ -1,8 +1,24 @@
 @import "tailwindcss";
 
+:root {
+  --color-cream: #fbfaf7;
+  --color-sand: #ede6d8;
+  --color-line: #dcd2bf;
+  --color-ink: #121212;
+  --color-charcoal: #1e1d1b;
+  --color-line-dark: #2e2c29;
+  --color-muted: #5e5a52;
+  --color-stone: #a39c8e;
+  --color-gold: #b8913f;
+  --color-gold-light: #d4b46a;
+  --color-orbit: #c9a24d;
+}
+
 @layer base {
   html {
     font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    background-color: var(--color-cream);
+    color: var(--color-ink);
   }
 
   button:not(:disabled),
@@ -12,7 +28,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #005448;
+    outline: 2px solid var(--color-gold);
     outline-offset: 2px;
   }
 }

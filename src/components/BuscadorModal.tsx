@@ -42,7 +42,6 @@ function HighlightMatch({ text, query }: { text: string; query: string }) {
   const qNorm = normalizeText(query);
   if (!text || qNorm.length < 2) return <>{text}</>;
 
-  // Mapeo aproximado caracter a caracter sin tildes manteniendo índices originales
   const chars = Array.from(text);
   let normStr = '';
   const mapIndex: number[] = [];
@@ -66,7 +65,7 @@ function HighlightMatch({ text, query }: { text: string; query: string }) {
   return (
     <>
       {chars.slice(0, startOrig).join('')}
-      <strong className="font-bold text-[#005448] bg-[#E3F1EC] px-0.5 rounded">
+      <strong className="font-bold text-[#121212] bg-[#d4b46a]/45 px-0.5 rounded">
         {chars.slice(startOrig, endOrig).join('')}
       </strong>
       {chars.slice(endOrig).join('')}
@@ -87,7 +86,6 @@ export default function BuscadorModal({
   const active = hasActiveSearchFilters(filters);
   const { publicaciones, tareas } = runSearch(currentState, arrancados, filters);
 
-  // Recoger opciones visibles más cualquier valor usado en arrancados
   const collectOptions = (base: string[], getter: (st: AppState) => string[]) => {
     const map = new Map<string, string>();
     for (const o of base) {
@@ -141,7 +139,7 @@ export default function BuscadorModal({
           <button
             type="button"
             onClick={onClose}
-            className="min-h-[44px] px-5 py-2 rounded-lg bg-[#005448] text-white text-sm font-semibold hover:bg-[#004238] transition-colors"
+            className="min-h-[44px] px-5 py-2 rounded-lg bg-[#1e1d1b] text-[#fbfaf7] text-sm font-semibold hover:bg-[#2e2c29] transition-colors"
           >
             {TEXTOS.H_CERRAR}
           </button>
@@ -150,22 +148,22 @@ export default function BuscadorModal({
     >
       <div className="space-y-4">
         <div className="relative">
-          <Search className="w-5 h-5 text-[#5C706A] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-5 h-5 text-[#5e5a52] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="search"
             value={filters.query}
             onChange={(e) => onChangeFilters({ ...filters, query: e.target.value })}
             placeholder={TEXTOS.B_CAMPO}
             aria-label={TEXTOS.B_CAMPO}
-            className="w-full min-h-[44px] pl-10 pr-3 py-2 rounded-lg border border-[#B5C6BF] text-base text-[#14201E] bg-white focus:border-[#005448]"
+            className="w-full min-h-[44px] pl-10 pr-3 py-2 rounded-lg border border-[#a39c8e] text-base text-[#121212] bg-white focus:border-[#b8913f]"
             autoFocus
           />
         </div>
 
         {/* Filtros con botones */}
-        <div className="space-y-3 rounded-xl border border-[#E4EBE8] bg-[#FAFDFC] p-3.5">
+        <div className="space-y-3 rounded-xl border border-[#dcd2bf] bg-[#ede6d8]/45 p-3.5">
           <div className="space-y-1.5">
-            <span className="text-xs font-semibold text-[#3F514C]">Canal</span>
+            <span className="text-xs font-semibold text-[#1e1d1b]">Canal</span>
             <div className="flex flex-wrap gap-1.5">
               {canalOpts.map((c) => {
                 const on = filters.canales.includes(c);
@@ -179,8 +177,8 @@ export default function BuscadorModal({
                     }
                     className={`min-h-[44px] px-3 py-1.5 rounded-lg border text-xs font-medium transition-colors ${
                       on
-                        ? 'bg-[#005448] text-white border-[#005448]'
-                        : 'bg-white text-[#14201E] border-[#CBD7D2] hover:bg-[#F3F8F6]'
+                        ? 'bg-[#1e1d1b] text-[#fbfaf7] border-[#b8913f]'
+                        : 'bg-white text-[#121212] border-[#dcd2bf] hover:bg-[#ede6d8]'
                     }`}
                   >
                     {c}
@@ -191,7 +189,7 @@ export default function BuscadorModal({
           </div>
 
           <div className="space-y-1.5">
-            <span className="text-xs font-semibold text-[#3F514C]">Tipo</span>
+            <span className="text-xs font-semibold text-[#1e1d1b]">Tipo</span>
             <div className="flex flex-wrap gap-1.5">
               {TIPOS_FIJOS.map((t) => {
                 const on = filters.tipos.includes(t);
@@ -208,8 +206,8 @@ export default function BuscadorModal({
                     }
                     className={`min-h-[44px] px-3 py-1.5 rounded-lg border text-xs font-medium transition-colors ${
                       on
-                        ? 'bg-[#005448] text-white border-[#005448]'
-                        : 'bg-white text-[#14201E] border-[#CBD7D2] hover:bg-[#F3F8F6]'
+                        ? 'bg-[#1e1d1b] text-[#fbfaf7] border-[#b8913f]'
+                        : 'bg-white text-[#121212] border-[#dcd2bf] hover:bg-[#ede6d8]'
                     }`}
                   >
                     {t}
@@ -220,7 +218,7 @@ export default function BuscadorModal({
           </div>
 
           <div className="space-y-1.5">
-            <span className="text-xs font-semibold text-[#3F514C]">Objetivo</span>
+            <span className="text-xs font-semibold text-[#1e1d1b]">Objetivo</span>
             <div className="flex flex-wrap gap-1.5">
               {OBJETIVOS_FIJOS.map((o) => {
                 const on = filters.objetivos.includes(o);
@@ -237,8 +235,8 @@ export default function BuscadorModal({
                     }
                     className={`min-h-[44px] px-3 py-1.5 rounded-lg border text-xs font-medium transition-colors ${
                       on
-                        ? 'bg-[#005448] text-white border-[#005448]'
-                        : 'bg-white text-[#14201E] border-[#CBD7D2] hover:bg-[#F3F8F6]'
+                        ? 'bg-[#1e1d1b] text-[#fbfaf7] border-[#b8913f]'
+                        : 'bg-white text-[#121212] border-[#dcd2bf] hover:bg-[#ede6d8]'
                     }`}
                   >
                     {o}
@@ -249,7 +247,7 @@ export default function BuscadorModal({
           </div>
 
           <div className="space-y-1.5">
-            <span className="text-xs font-semibold text-[#3F514C]">Enfoque</span>
+            <span className="text-xs font-semibold text-[#1e1d1b]">Enfoque</span>
             <div className="flex flex-wrap gap-1.5">
               {enfoqueOpts.map((enf) => {
                 const on = filters.enfoques.includes(enf);
@@ -266,8 +264,8 @@ export default function BuscadorModal({
                     }
                     className={`min-h-[44px] px-3 py-1.5 rounded-lg border text-xs font-medium transition-colors ${
                       on
-                        ? 'bg-[#005448] text-white border-[#005448]'
-                        : 'bg-white text-[#14201E] border-[#CBD7D2] hover:bg-[#F3F8F6]'
+                        ? 'bg-[#1e1d1b] text-[#fbfaf7] border-[#b8913f]'
+                        : 'bg-white text-[#121212] border-[#dcd2bf] hover:bg-[#ede6d8]'
                     }`}
                   >
                     {enf}
@@ -278,7 +276,7 @@ export default function BuscadorModal({
           </div>
 
           <div className="space-y-1.5">
-            <span className="text-xs font-semibold text-[#3F514C]">Formato</span>
+            <span className="text-xs font-semibold text-[#1e1d1b]">Formato</span>
             <div className="flex flex-wrap gap-1.5">
               {formatoOpts.map((fmt) => {
                 const on = filters.formatos.includes(fmt);
@@ -295,8 +293,8 @@ export default function BuscadorModal({
                     }
                     className={`min-h-[44px] px-3 py-1.5 rounded-lg border text-xs font-medium transition-colors ${
                       on
-                        ? 'bg-[#005448] text-white border-[#005448]'
-                        : 'bg-white text-[#14201E] border-[#CBD7D2] hover:bg-[#F3F8F6]'
+                        ? 'bg-[#1e1d1b] text-[#fbfaf7] border-[#b8913f]'
+                        : 'bg-white text-[#121212] border-[#dcd2bf] hover:bg-[#ede6d8]'
                     }`}
                   >
                     {fmt}
@@ -306,7 +304,7 @@ export default function BuscadorModal({
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#E4EBE8]">
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#dcd2bf]">
             <label className="min-h-[44px] inline-flex items-center gap-2.5 cursor-pointer select-none">
               <input
                 type="checkbox"
@@ -314,16 +312,16 @@ export default function BuscadorModal({
                 onChange={(e) =>
                   onChangeFilters({ ...filters, incluirArrancados: e.target.checked })
                 }
-                className="w-5 h-5 accent-[#005448] rounded"
+                className="w-5 h-5 accent-[#1e1d1b] rounded"
               />
-              <span className="text-sm font-medium text-[#14201E]">{TEXTOS.B_ARRANCADOS}</span>
+              <span className="text-sm font-medium text-[#121212]">{TEXTOS.B_ARRANCADOS}</span>
             </label>
 
             {active && (
               <button
                 type="button"
                 onClick={resetFilters}
-                className="min-h-[44px] px-3 py-1.5 rounded-lg text-sm font-medium text-[#005448] hover:bg-[#EDF3F0] transition-colors"
+                className="min-h-[44px] px-3 py-1.5 rounded-lg text-sm font-semibold text-[#1e1d1b] border border-[#b8913f] hover:bg-[#ede6d8] transition-colors"
               >
                 {TEXTOS.B_QUITAR_FILTROS}
               </button>
@@ -333,18 +331,18 @@ export default function BuscadorModal({
 
         {/* Resultados */}
         {!active ? (
-          <p className="text-sm text-[#4A5D58] py-4 text-center">{TEXTOS.B_VACIO}</p>
+          <p className="text-sm text-[#5e5a52] py-4 text-center">{TEXTOS.B_VACIO}</p>
         ) : publicaciones.length === 0 && tareas.length === 0 ? (
-          <p className="text-sm text-[#4A5D58] py-4 text-center">{TEXTOS.B_SIN_RESULTADOS}</p>
+          <p className="text-sm text-[#5e5a52] py-4 text-center">{TEXTOS.B_SIN_RESULTADOS}</p>
         ) : (
           <div className="space-y-5">
-            <p className="text-sm font-semibold text-[#005448] tabular-nums">
+            <p className="text-sm font-bold text-[#1e1d1b] tabular-nums">
               {formatBRecuento(publicaciones.length, tareas.length)}
             </p>
 
             {publicaciones.length > 0 && (
               <div className="space-y-2">
-                <h3 className="text-sm font-bold text-[#14201E]">
+                <h3 className="text-sm font-bold text-[#121212]">
                   {TEXTOS.B_GRUPOS_PUBLICACIONES}
                 </h3>
                 <div className="space-y-2">
@@ -370,24 +368,24 @@ export default function BuscadorModal({
                         key={`${res.origenLabel}-${res.hueco.codigo}-${idx}`}
                         type="button"
                         onClick={() => onSelectPubResult(res)}
-                        className="w-full text-left rounded-xl border border-[#DCE4E0] bg-white p-3.5 hover:border-[#005448] hover:bg-[#FAFDFC] transition-colors space-y-1 min-h-[44px]"
+                        className="w-full text-left rounded-xl border border-[#dcd2bf] bg-white p-3.5 hover:border-[#b8913f] hover:bg-[#ede6d8]/35 transition-colors space-y-1 min-h-[44px]"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="text-xs font-semibold text-[#005448]">{fechaStr}</span>
-                          <span className="text-xs text-[#5C706A]">{res.origenLabel}</span>
+                          <span className="text-xs font-bold text-[#1e1d1b]">{fechaStr}</span>
+                          <span className="text-xs text-[#5e5a52]">{res.origenLabel}</span>
                         </div>
                         {attrs && (
-                          <div className="text-sm font-medium text-[#14201E]">
+                          <div className="text-sm font-medium text-[#121212] break-words">
                             <HighlightMatch text={attrs} query={filters.query} />
                           </div>
                         )}
                         {res.hueco.tema && (
-                          <p className="text-sm text-[#2A3935]">
+                          <p className="text-sm text-[#1e1d1b] break-words">
                             <HighlightMatch text={res.hueco.tema} query={filters.query} />
                           </p>
                         )}
                         {(res.hueco.dondeEsta || res.hueco.fechaImportante) && (
-                          <p className="text-xs text-[#4A5D58]">
+                          <p className="text-xs text-[#5e5a52] break-words">
                             {[res.hueco.dondeEsta, res.hueco.fechaImportante]
                               .filter(Boolean)
                               .map((part, pIdx) => (
@@ -407,7 +405,7 @@ export default function BuscadorModal({
 
             {tareas.length > 0 && (
               <div className="space-y-2">
-                <h3 className="text-sm font-bold text-[#14201E]">{TEXTOS.B_GRUPOS_TAREAS}</h3>
+                <h3 className="text-sm font-bold text-[#121212]">{TEXTOS.B_GRUPOS_TAREAS}</h3>
                 <div className="space-y-2">
                   {tareas.map((res, idx) => {
                     const pubLabel = res.hueco
@@ -418,20 +416,20 @@ export default function BuscadorModal({
                         key={`${res.origenLabel}-${res.tarea.codigo}-${idx}`}
                         type="button"
                         onClick={() => onSelectTaskResult(res)}
-                        className="w-full text-left rounded-xl border border-[#DCE4E0] bg-white p-3.5 hover:border-[#005448] hover:bg-[#FAFDFC] transition-colors space-y-1 min-h-[44px]"
+                        className="w-full text-left rounded-xl border border-[#dcd2bf] bg-white p-3.5 hover:border-[#b8913f] hover:bg-[#ede6d8]/35 transition-colors space-y-1 min-h-[44px]"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="text-sm font-semibold text-[#14201E]">
+                          <span className="text-sm font-semibold text-[#121212] break-words">
                             <HighlightMatch text={res.tarea.tarea} query={filters.query} />
                           </span>
-                          <span className="text-xs text-[#5C706A]">{res.origenLabel}</span>
+                          <span className="text-xs text-[#5e5a52]">{res.origenLabel}</span>
                         </div>
                         {res.tarea.detalle && (
-                          <p className="text-sm text-[#2A3935]">
+                          <p className="text-sm text-[#1e1d1b] break-words">
                             <HighlightMatch text={res.tarea.detalle} query={filters.query} />
                           </p>
                         )}
-                        <div className="text-xs text-[#4A5D58] flex flex-wrap gap-x-3">
+                        <div className="text-xs text-[#5e5a52] flex flex-wrap gap-x-3 break-words">
                           {pubLabel && <span>{pubLabel}</span>}
                           {res.tarea.fechaLimite && (
                             <span className="tabular-nums">

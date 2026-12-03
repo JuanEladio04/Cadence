@@ -946,7 +946,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAF9] text-[#14201E] pb-20 md:pb-8">
+    <div className="min-h-screen flex flex-col bg-[#fbfaf7] text-[#121212] pb-20 md:pb-8">
       {/* Input oculto para Cargar mi calendario */}
       <input
         ref={loadFileInputRef}
@@ -958,7 +958,7 @@ export default function App() {
 
       {/* Franja superior fija en modo consulta o franja informativa normal */}
       {viewingArrancado ? (
-        <div className="sticky top-0 z-40 bg-[#475E6B] text-white px-4 py-2.5 border-b border-[#374B56]">
+        <div className="sticky top-0 z-40 bg-[#1e1d1b] text-[#fbfaf7] px-4 py-2.5 border-b border-[#2e2c29]">
           <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
             <p className="text-sm font-medium">
               {formatHConsulta(
@@ -971,7 +971,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => exitConsultation(true)}
-                  className="min-h-[44px] px-3.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-sm font-semibold transition-colors inline-flex items-center gap-1.5 whitespace-nowrap"
+                  className="min-h-[44px] px-3.5 py-1.5 rounded-lg bg-[#2e2c29] hover:bg-[#5e5a52]/40 text-[#fbfaf7] border border-[#a39c8e]/40 text-sm font-semibold transition-colors inline-flex items-center gap-1.5 whitespace-nowrap"
                 >
                   <ArrowLeft className="w-4 h-4 shrink-0" />
                   <span>{TEXTOS.H_VOLVER_BUSQUEDA}</span>
@@ -980,7 +980,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => exitConsultation(false)}
-                className="min-h-[44px] px-3.5 py-1.5 rounded-lg bg-white text-[#23323B] hover:bg-[#EDF3F0] text-sm font-semibold transition-colors whitespace-nowrap"
+                className="min-h-[44px] px-3.5 py-1.5 rounded-lg bg-[#fbfaf7] text-[#121212] hover:bg-[#ede6d8] text-sm font-semibold transition-colors whitespace-nowrap"
               >
                 {TEXTOS.H_VOLVER}
               </button>
@@ -988,14 +988,14 @@ export default function App() {
           </div>
         </div>
       ) : (
-        <div className="bg-[#EAF2EE] text-[#1D3B34] border-b border-[#D4E2DC] px-4 py-2 text-xs sm:text-sm text-center">
+        <div className="bg-[#ede6d8] text-[#121212] border-b border-[#dcd2bf] px-4 py-2 text-xs sm:text-sm text-center">
           <div className="max-w-6xl mx-auto">{TEXTOS.G_FRANJA}</div>
         </div>
       )}
 
       {/* Franja de error de guardado */}
       {storageError && (
-        <div className="bg-red-50 border-b border-red-200 text-red-900 px-4 py-2.5 text-sm">
+        <div className="bg-red-50 border-b border-red-300 text-red-900 px-4 py-2.5 text-sm">
           <div className="max-w-6xl mx-auto flex items-center gap-2 font-medium">
             <AlertTriangle className="w-4 h-4 shrink-0 text-red-700" />
             <span>{TEXTOS.G_ERROR_GUARDAR}</span>
@@ -1005,14 +1005,14 @@ export default function App() {
 
       {/* Recordatorio al abrir si quedaron cambios sin descargar */}
       {!readOnly && showOpenReminder && state.hayCambiosSinDescargar && (
-        <div className="bg-amber-50 border-b border-amber-300 text-amber-950 px-4 py-2.5">
+        <div className="bg-[#d4b46a]/25 border-b border-[#b8913f] text-[#121212] px-4 py-2.5">
           <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
             <p className="text-sm font-medium">{TEXTOS.E_FRANJA_ABRIR}</p>
             <div className="flex items-center gap-2 shrink-0">
               <button
                 type="button"
                 onClick={handleDescargar}
-                className="min-h-[44px] px-3.5 py-1.5 rounded-lg bg-amber-700 text-white text-sm font-semibold hover:bg-amber-800 transition-colors"
+                className="min-h-[44px] px-3.5 py-1.5 rounded-lg bg-[#b8913f] text-[#121212] text-sm font-semibold hover:bg-[#c9a24d] transition-colors"
               >
                 {TEXTOS.E_DESCARGAR}
               </button>
@@ -1020,7 +1020,7 @@ export default function App() {
                 type="button"
                 onClick={() => setShowOpenReminder(false)}
                 aria-label="Cerrar recordatorio"
-                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-amber-900 hover:bg-amber-100 transition-colors"
+                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-[#121212] hover:bg-[#d4b46a]/30 transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1030,15 +1030,15 @@ export default function App() {
       )}
 
       {/* Cabecera principal */}
-      <header className="bg-white border-b border-[#DCE4E0]">
-        <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-6 min-w-0">
-            <h1 className="text-lg sm:text-xl font-bold text-[#005448] whitespace-nowrap shrink-0">
+      <header className="bg-white border-b border-[#dcd2bf]">
+        <div className="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-4 sm:gap-6 min-w-0">
+            <h1 className="text-lg sm:text-xl font-bold text-[#1e1d1b] whitespace-nowrap shrink-0 tracking-tight">
               {TEXTOS.G_NOMBRE}
             </h1>
 
             {/* Pestañas en escritorio */}
-            <nav className="hidden md:flex items-center gap-1" aria-label="Secciones principales">
+            <nav className="hidden md:flex items-center gap-1.5" aria-label="Secciones principales">
               {(
                 [
                   { id: 'calendario', label: 'Calendario' },
@@ -1053,10 +1053,10 @@ export default function App() {
                     type="button"
                     aria-current={active ? 'page' : undefined}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`min-h-[44px] px-4 py-2 rounded-lg text-sm font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                    className={`min-h-[44px] px-3.5 lg:px-4 py-2 rounded-lg text-sm font-semibold transition-colors whitespace-nowrap shrink-0 ${
                       active
-                        ? 'bg-[#005448] text-white'
-                        : 'text-[#3F514C] hover:text-[#005448] hover:bg-[#EDF3F0]'
+                        ? 'bg-[#1e1d1b] text-[#fbfaf7] border border-[#b8913f]'
+                        : 'text-[#5e5a52] hover:text-[#121212] hover:bg-[#ede6d8] border border-transparent'
                     }`}
                   >
                     {tab.label}
@@ -1068,9 +1068,9 @@ export default function App() {
 
           {/* Barra de arriba derecha (oculta en modo consulta) */}
           {!readOnly && (
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex flex-wrap items-center gap-2 min-w-0">
               {state.hayCambiosSinDescargar && (
-                <span className="hidden lg:inline text-xs font-semibold text-amber-800 whitespace-nowrap">
+                <span className="hidden xl:inline text-xs font-semibold text-[#8c671f] whitespace-nowrap">
                   {TEXTOS.E_CAMBIOS}
                 </span>
               )}
@@ -1080,8 +1080,8 @@ export default function App() {
                 onClick={handleDescargar}
                 className={`min-h-[44px] px-3 sm:px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0 ${
                   state.hayCambiosSinDescargar
-                    ? 'bg-amber-600 text-white hover:bg-amber-700'
-                    : 'bg-[#005448] text-white hover:bg-[#004238]'
+                    ? 'bg-[#b8913f] text-[#121212] hover:bg-[#c9a24d]'
+                    : 'bg-[#1e1d1b] text-[#fbfaf7] hover:bg-[#2e2c29]'
                 }`}
               >
                 <Download className="w-4 h-4 shrink-0" />
@@ -1092,9 +1092,9 @@ export default function App() {
               <button
                 type="button"
                 onClick={handleStartCargar}
-                className="hidden md:inline-flex min-h-[44px] px-3.5 py-2 rounded-lg border border-[#CBD7D2] bg-white text-sm font-medium text-[#14201E] hover:bg-[#F3F8F6] transition-colors items-center gap-2 whitespace-nowrap shrink-0"
+                className="hidden md:inline-flex min-h-[44px] px-3.5 py-2 rounded-lg border border-[#dcd2bf] bg-[#fbfaf7] text-sm font-medium text-[#121212] hover:bg-[#ede6d8] transition-colors items-center gap-2 whitespace-nowrap shrink-0"
               >
-                <Upload className="w-4 h-4 shrink-0" />
+                <Upload className="w-4 h-4 shrink-0 text-[#5e5a52]" />
                 <span>{TEXTOS.E_CARGAR}</span>
               </button>
 
@@ -1105,24 +1105,24 @@ export default function App() {
                   aria-haspopup="menu"
                   aria-expanded={masOpen}
                   onClick={() => setMasOpen((o) => !o)}
-                  className="min-h-[44px] px-3 py-2 rounded-lg border border-[#CBD7D2] bg-white text-sm font-medium text-[#14201E] hover:bg-[#F3F8F6] transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+                  className="min-h-[44px] px-3 py-2 rounded-lg border border-[#dcd2bf] bg-[#fbfaf7] text-sm font-medium text-[#121212] hover:bg-[#ede6d8] transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
                 >
-                  <MoreVertical className="w-4 h-4 shrink-0" />
+                  <MoreVertical className="w-4 h-4 shrink-0 text-[#5e5a52]" />
                   <span>{TEXTOS.E_MAS}</span>
                 </button>
 
                 {masOpen && (
                   <div
                     role="menu"
-                    className="absolute right-0 mt-2 w-72 rounded-xl border border-[#DCE4E0] bg-white shadow-lg py-1.5 z-40"
+                    className="absolute right-0 mt-2 w-72 rounded-xl border border-[#dcd2bf] bg-white shadow-lg py-1.5 z-40"
                   >
                     <button
                       type="button"
                       role="menuitem"
                       onClick={handleStartCargar}
-                      className="md:hidden w-full min-h-[44px] px-4 py-2 text-left text-sm font-medium text-[#14201E] hover:bg-[#F3F8F6] flex items-center gap-2.5"
+                      className="md:hidden w-full min-h-[44px] px-4 py-2 text-left text-sm font-medium text-[#121212] hover:bg-[#ede6d8] flex items-center gap-2.5"
                     >
-                      <Upload className="w-4 h-4 text-[#4A5D58] shrink-0" />
+                      <Upload className="w-4 h-4 text-[#5e5a52] shrink-0" />
                       <span>{TEXTOS.E_CARGAR}</span>
                     </button>
 
@@ -1133,9 +1133,9 @@ export default function App() {
                         setMasOpen(false);
                         setShowArrancados(true);
                       }}
-                      className="w-full min-h-[44px] px-4 py-2 text-left text-sm font-medium text-[#14201E] hover:bg-[#F3F8F6] flex items-center gap-2.5"
+                      className="w-full min-h-[44px] px-4 py-2 text-left text-sm font-medium text-[#121212] hover:bg-[#ede6d8] flex items-center gap-2.5"
                     >
-                      <FolderArchive className="w-4 h-4 text-[#4A5D58] shrink-0" />
+                      <FolderArchive className="w-4 h-4 text-[#5e5a52] shrink-0" />
                       <span>{formatHBoton(arrancados.length)}</span>
                     </button>
 
@@ -1146,13 +1146,13 @@ export default function App() {
                         setMasOpen(false);
                         setShowBuscador(true);
                       }}
-                      className="w-full min-h-[44px] px-4 py-2 text-left text-sm font-medium text-[#14201E] hover:bg-[#F3F8F6] flex items-center gap-2.5"
+                      className="w-full min-h-[44px] px-4 py-2 text-left text-sm font-medium text-[#121212] hover:bg-[#ede6d8] flex items-center gap-2.5"
                     >
-                      <Search className="w-4 h-4 text-[#4A5D58] shrink-0" />
+                      <Search className="w-4 h-4 text-[#5e5a52] shrink-0" />
                       <span>{TEXTOS.B_BOTON}</span>
                     </button>
 
-                    <div className="my-1.5 border-t border-[#E4EBE8]" />
+                    <div className="my-1.5 border-t border-[#dcd2bf]" />
 
                     <button
                       type="button"
@@ -1170,7 +1170,7 @@ export default function App() {
           )}
         </div>
         {!readOnly && state.hayCambiosSinDescargar && (
-          <div className="lg:hidden bg-amber-50/80 border-t border-amber-200 px-4 py-1 text-xs font-semibold text-amber-900 text-center">
+          <div className="xl:hidden bg-[#d4b46a]/20 border-t border-[#b8913f] px-4 py-1.5 text-xs font-semibold text-[#121212] text-center">
             {TEXTOS.E_CAMBIOS}
           </div>
         )}
@@ -1268,7 +1268,7 @@ export default function App() {
       {/* Barra fija inferior en pantallas estrechas (<768px) */}
       <nav
         aria-label="Navegación móvil"
-        className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-[#DCE4E0] grid grid-cols-3"
+        className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-[#fbfaf7] border-t border-[#dcd2bf] grid grid-cols-3"
       >
         {(
           [
@@ -1285,7 +1285,9 @@ export default function App() {
               aria-current={active ? 'page' : undefined}
               onClick={() => setActiveTab(id)}
               className={`min-h-[54px] py-1.5 px-2 flex flex-col items-center justify-center gap-0.5 text-xs font-semibold transition-colors ${
-                active ? 'text-[#005448] bg-[#EDF3F0]/70' : 'text-[#4A5D58]'
+                active
+                  ? 'text-[#121212] bg-[#ede6d8] border-t-2 border-[#b8913f]'
+                  : 'text-[#5e5a52] border-t-2 border-transparent'
               }`}
             >
               <Icon className="w-5 h-5 shrink-0" />
@@ -1307,12 +1309,12 @@ export default function App() {
               toast.tone === 'err'
                 ? 'bg-red-50 border-red-300 text-red-900'
                 : toast.tone === 'warn'
-                  ? 'bg-amber-50 border-amber-300 text-amber-950'
-                  : 'bg-[#005448] border-[#004238] text-white'
+                  ? 'bg-[#ede6d8] border-[#b8913f] text-[#121212]'
+                  : 'bg-[#1e1d1b] border-[#b8913f] text-[#fbfaf7]'
             }`}
           >
             {toast.tone === 'ok' ? (
-              <CheckCircle2 className="w-4 h-4 shrink-0" />
+              <CheckCircle2 className="w-4 h-4 shrink-0 text-[#d4b46a]" />
             ) : (
               <AlertTriangle className="w-4 h-4 shrink-0" />
             )}

@@ -338,11 +338,12 @@ export async function parseExcelFile(
       defval: '',
     });
 
-    // Comprobar fila de reconocimiento: Campo "Archivo de", Valor "Mi almanaque de publicaciones"
+    // Comprobar fila de reconocimiento: Campo "Archivo de", Valor "Mi almanaque de publicaciones" (o "Cadence")
     const recRow = misDatosRows.find(
       (r) =>
         normalizeText(cellStr(r[0])) === normalizeText(EXCEL_RECOGNITION_FIELD) &&
-        normalizeText(cellStr(r[1])) === normalizeText(EXCEL_RECOGNITION_VALUE)
+        (normalizeText(cellStr(r[1])) === normalizeText(EXCEL_RECOGNITION_VALUE) ||
+          normalizeText(cellStr(r[1])) === 'cadence')
     );
     if (!recRow) return { ok: false };
 

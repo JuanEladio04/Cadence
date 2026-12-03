@@ -100,14 +100,14 @@ export default function PedirIAModal({
           <button
             type="button"
             onClick={onClose}
-            className="min-h-[44px] px-4 py-2 rounded-lg border border-[#CBD7D2] bg-white text-sm font-medium text-[#14201E] hover:bg-[#F3F8F6] transition-colors"
+            className="min-h-[44px] px-4 py-2 rounded-lg border border-[#dcd2bf] bg-[#fbfaf7] text-sm font-medium text-[#121212] hover:bg-[#ede6d8] transition-colors"
           >
             {TEXTOS.IA_CANCELAR}
           </button>
           <button
             type="button"
             onClick={handleCopy}
-            className="min-h-[44px] px-5 py-2 rounded-lg bg-[#005448] text-white text-sm font-semibold hover:bg-[#004238] transition-colors"
+            className="min-h-[44px] px-5 py-2 rounded-lg bg-[#1e1d1b] text-[#fbfaf7] text-sm font-semibold hover:bg-[#2e2c29] transition-colors"
           >
             {TEXTOS.IA_COPIAR}
           </button>
@@ -125,12 +125,14 @@ export default function PedirIAModal({
               onClick={() => setSelectedId(f.id)}
               className={`w-full text-left rounded-xl border p-3.5 transition-colors min-h-[44px] ${
                 selected
-                  ? 'border-[#005448] bg-[#EDF3F0]'
-                  : 'border-[#DCE4E0] bg-white hover:border-[#005448]/60'
+                  ? 'border-[#b8913f] bg-[#ede6d8]'
+                  : 'border-[#dcd2bf] bg-white hover:border-[#b8913f]'
               }`}
             >
-              <div className="text-sm font-semibold text-[#14201E]">{f.titulo}</div>
-              {f.texto && <p className="text-xs text-[#4A5D58] mt-1 leading-relaxed">{f.texto}</p>}
+              <div className="text-sm font-semibold text-[#121212]">{f.titulo}</div>
+              {f.texto && (
+                <p className="text-xs text-[#5e5a52] mt-1 leading-relaxed break-words">{f.texto}</p>
+              )}
             </button>
           );
         })}
@@ -146,12 +148,14 @@ export default function PedirIAModal({
               onClick={() => setSelectedId(id)}
               className={`w-full text-left rounded-xl border p-3.5 transition-colors min-h-[44px] ${
                 selected
-                  ? 'border-[#005448] bg-[#EDF3F0]'
-                  : 'border-[#DCE4E0] bg-white hover:border-[#005448]/60'
+                  ? 'border-[#b8913f] bg-[#ede6d8]'
+                  : 'border-[#dcd2bf] bg-white hover:border-[#b8913f]'
               }`}
             >
-              <div className="text-sm font-semibold text-[#14201E]">{getShortTitle(pet)}</div>
-              <p className="text-xs text-[#4A5D58] mt-1 leading-relaxed">{pet}</p>
+              <div className="text-sm font-semibold text-[#121212] break-words">
+                {getShortTitle(pet)}
+              </div>
+              <p className="text-xs text-[#5e5a52] mt-1 leading-relaxed break-words">{pet}</p>
             </button>
           );
         })}
@@ -162,11 +166,11 @@ export default function PedirIAModal({
           onClick={() => setSelectedId('otra')}
           className={`w-full text-left rounded-xl border p-3.5 transition-colors min-h-[44px] ${
             selectedId === 'otra'
-              ? 'border-[#005448] bg-[#EDF3F0]'
-              : 'border-dashed border-[#B5C6BF] bg-white hover:border-[#005448]/60'
+              ? 'border-[#b8913f] bg-[#ede6d8]'
+              : 'border-dashed border-[#a39c8e] bg-white hover:border-[#b8913f]'
           }`}
         >
-          <div className="text-sm font-semibold text-[#14201E]">{TEXTOS.IA_OTRA}</div>
+          <div className="text-sm font-semibold text-[#121212]">{TEXTOS.IA_OTRA}</div>
         </button>
 
         {selectedId === 'otra' && (
@@ -178,7 +182,7 @@ export default function PedirIAModal({
               onChange={(e) => setOtraText(e.target.value)}
               placeholder="Escribe tu petición (hasta 500 caracteres)"
               aria-label={TEXTOS.IA_OTRA}
-              className="w-full px-3 py-2.5 rounded-lg border border-[#B5C6BF] text-sm text-[#14201E] bg-white focus:border-[#005448]"
+              className="w-full px-3 py-2.5 rounded-lg border border-[#a39c8e] text-sm text-[#121212] bg-white focus:border-[#b8913f]"
               autoFocus
             />
             <div className="flex items-center justify-between gap-2">
@@ -188,14 +192,14 @@ export default function PedirIAModal({
                     type="checkbox"
                     checked={guardarla}
                     onChange={(e) => setGuardarla(e.target.checked)}
-                    className="w-5 h-5 accent-[#005448] rounded"
+                    className="w-5 h-5 accent-[#1e1d1b] rounded"
                   />
-                  <span className="text-sm font-medium text-[#14201E]">{TEXTOS.IA_GUARDARLA}</span>
+                  <span className="text-sm font-medium text-[#121212]">{TEXTOS.IA_GUARDARLA}</span>
                 </label>
               ) : (
                 <span />
               )}
-              <span className="text-xs text-[#5C706A] tabular-nums">
+              <span className="text-xs text-[#5e5a52] tabular-nums">
                 {otraText.length}/{MAX_PETICION_LEN}
               </span>
             </div>
@@ -203,15 +207,15 @@ export default function PedirIAModal({
         )}
 
         {mode === 'analisis' && (
-          <div className="pt-3 border-t border-[#E4EBE8] space-y-2">
+          <div className="pt-3 border-t border-[#dcd2bf] space-y-2">
             <label className="min-h-[44px] flex items-center gap-2.5 cursor-pointer select-none">
               <input
                 type="checkbox"
                 checked={incluirPublicaciones}
                 onChange={(e) => setIncluirPublicaciones(e.target.checked)}
-                className="w-5 h-5 accent-[#005448] rounded"
+                className="w-5 h-5 accent-[#1e1d1b] rounded"
               />
-              <span className="text-sm font-medium text-[#14201E]">
+              <span className="text-sm font-medium text-[#121212]">
                 {TEXTOS.IA_INCLUIR_PUBLICACIONES}
               </span>
             </label>
@@ -220,9 +224,9 @@ export default function PedirIAModal({
                 type="checkbox"
                 checked={incluirAjustes}
                 onChange={(e) => setIncluirAjustes(e.target.checked)}
-                className="w-5 h-5 accent-[#005448] rounded"
+                className="w-5 h-5 accent-[#1e1d1b] rounded"
               />
-              <span className="text-sm font-medium text-[#14201E]">
+              <span className="text-sm font-medium text-[#121212]">
                 {TEXTOS.IA_INCLUIR_AJUSTES}
               </span>
             </label>

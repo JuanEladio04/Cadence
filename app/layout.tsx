@@ -9,27 +9,30 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: 'Mi almanaque de publicaciones',
+  title: 'Cadence',
   description:
-    'App web para planificar publicaciones en redes sociales por ciclos de 4 semanas, gestionar tareas y seguir indicadores.',
+    'Planificador de publicaciones en redes sociales por ciclos de 4 semanas, tareas e indicadores.',
   openGraph: {
-    title: 'Mi almanaque de publicaciones',
+    title: 'Cadence',
     description:
-      'App web para planificar publicaciones en redes sociales por ciclos de 4 semanas, gestionar tareas y seguir indicadores.',
+      'Planificador de publicaciones en redes sociales por ciclos de 4 semanas, tareas e indicadores.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Mi almanaque de publicaciones',
+    title: 'Cadence',
     description:
-      'App web para planificar publicaciones en redes sociales por ciclos de 4 semanas, gestionar tareas y seguir indicadores.',
+      'Planificador de publicaciones en redes sociales por ciclos de 4 semanas, tareas e indicadores.',
   },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es" className={plusJakarta.variable}>
-      <body className="font-sans bg-[#F8FAF9] text-[#14201E] antialiased selection:bg-[#005448]/15 selection:text-[#005448]" suppressHydrationWarning>
+      <body
+        className="font-sans bg-[#fbfaf7] text-[#121212] antialiased selection:bg-[#d4b46a]/30 selection:text-[#121212]"
+        suppressHydrationWarning
+      >
         {children}
       </body>
     </html>

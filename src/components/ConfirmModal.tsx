@@ -36,10 +36,10 @@ export default function ConfirmModal({
             const variant = act.variant || 'secondary';
             const cls =
               variant === 'primary'
-                ? 'bg-[#005448] text-white border border-[#005448] hover:bg-[#004238]'
+                ? 'bg-[#1e1d1b] text-[#fbfaf7] border border-[#1e1d1b] hover:bg-[#2e2c29]'
                 : variant === 'danger'
                   ? 'bg-red-700 text-white border border-red-700 hover:bg-red-800'
-                  : 'bg-white text-[#14201E] border border-[#CBD7D2] hover:bg-[#F3F8F6]';
+                  : 'bg-[#fbfaf7] text-[#121212] border border-[#dcd2bf] hover:bg-[#ede6d8]';
             return (
               <button
                 key={idx}
@@ -54,7 +54,7 @@ export default function ConfirmModal({
         </div>
       }
     >
-      <p className="text-base text-[#14201E] leading-relaxed">{message}</p>
+      <p className="text-base text-[#121212] leading-relaxed break-words">{message}</p>
     </PanelShell>
   );
 }

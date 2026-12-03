@@ -136,14 +136,14 @@ export default function MisDatosModal({
             <button
               type="button"
               onClick={onClose}
-              className="min-h-[44px] px-4 py-2 rounded-lg border border-[#CBD7D2] bg-white text-sm font-medium text-[#14201E] hover:bg-[#F3F8F6] transition-colors"
+              className="min-h-[44px] px-4 py-2 rounded-lg border border-[#dcd2bf] bg-[#fbfaf7] text-sm font-medium text-[#121212] hover:bg-[#ede6d8] transition-colors"
             >
               {TEXTOS.C_CANCELAR}
             </button>
             <button
               type="submit"
               form="mis-datos-form"
-              className="min-h-[44px] px-5 py-2 rounded-lg bg-[#005448] text-white text-sm font-semibold hover:bg-[#004238] transition-colors"
+              className="min-h-[44px] px-5 py-2 rounded-lg bg-[#1e1d1b] text-[#fbfaf7] text-sm font-semibold hover:bg-[#2e2c29] transition-colors"
             >
               {TEXTOS.C_GUARDAR}
             </button>
@@ -152,7 +152,7 @@ export default function MisDatosModal({
       >
         <form id="mis-datos-form" onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-1.5">
-            <label htmlFor="md-proyecto" className="block text-sm font-semibold text-[#14201E]">
+            <label htmlFor="md-proyecto" className="block text-sm font-semibold text-[#121212]">
               {TEXTOS.MD_PROYECTO}
             </label>
             <input
@@ -160,12 +160,12 @@ export default function MisDatosModal({
               type="text"
               value={proyecto}
               onChange={(e) => setProyecto(e.target.value)}
-              className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-[#B5C6BF] text-base text-[#14201E] bg-white focus:border-[#005448]"
+              className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-[#a39c8e] text-base text-[#121212] bg-white focus:border-[#b8913f]"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="md-tiempo" className="block text-sm font-semibold text-[#14201E]">
+            <label htmlFor="md-tiempo" className="block text-sm font-semibold text-[#121212]">
               {TEXTOS.MD_TIEMPO}
             </label>
             <input
@@ -173,12 +173,12 @@ export default function MisDatosModal({
               type="text"
               value={tiempo}
               onChange={(e) => setTiempo(e.target.value)}
-              className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-[#B5C6BF] text-base text-[#14201E] bg-white focus:border-[#005448]"
+              className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-[#a39c8e] text-base text-[#121212] bg-white focus:border-[#b8913f]"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="md-frecuencia" className="block text-sm font-semibold text-[#14201E]">
+            <label htmlFor="md-frecuencia" className="block text-sm font-semibold text-[#121212]">
               {TEXTOS.MD_FRECUENCIA}
             </label>
             <input
@@ -189,12 +189,12 @@ export default function MisDatosModal({
               step={1}
               value={frecuenciaStr}
               onChange={(e) => setFrecuenciaStr(e.target.value)}
-              className="w-full sm:w-40 min-h-[44px] px-3 py-2 rounded-lg border border-[#B5C6BF] text-base text-[#14201E] bg-white tabular-nums focus:border-[#005448]"
+              className="w-full sm:w-40 min-h-[44px] px-3 py-2 rounded-lg border border-[#a39c8e] text-base text-[#121212] bg-white tabular-nums focus:border-[#b8913f]"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="md-lunes" className="block text-sm font-semibold text-[#14201E]">
+            <label htmlFor="md-lunes" className="block text-sm font-semibold text-[#121212]">
               {TEXTOS.MD_LUNES}
             </label>
             <div className="flex flex-wrap items-center gap-3">
@@ -205,24 +205,24 @@ export default function MisDatosModal({
                 step={7}
                 value={lunesInicio}
                 onChange={(e) => handleLunesChange(e.target.value)}
-                className="min-h-[44px] px-3 py-2 rounded-lg border border-[#B5C6BF] text-base text-[#14201E] bg-white tabular-nums focus:border-[#005448]"
+                className="min-h-[44px] px-3 py-2 rounded-lg border border-[#a39c8e] text-base text-[#121212] bg-white tabular-nums focus:border-[#b8913f]"
               />
               {lunesInicio && isMondayISO(lunesInicio) && (
-                <span className="text-sm text-[#4A5D58]">
+                <span className="text-sm text-[#5e5a52]">
                   Lunes {formatShortDateEs(lunesInicio)}
                 </span>
               )}
             </div>
-            {lunesError && <p className="text-sm text-amber-800">{lunesError}</p>}
-            <p className="text-xs text-[#4A5D58]">{TEXTOS.MD_LUNES_AYUDA}</p>
+            {lunesError && <p className="text-sm text-red-700">{lunesError}</p>}
+            <p className="text-xs text-[#5e5a52]">{TEXTOS.MD_LUNES_AYUDA}</p>
           </div>
         </form>
 
-        <div className="pt-4 border-t border-[#E4EBE8] space-y-5">
-          <h3 className="text-base font-semibold text-[#005448]">{TEXTOS.O_TITULO}</h3>
+        <div className="pt-4 border-t border-[#dcd2bf] space-y-5">
+          <h3 className="text-base font-bold text-[#1e1d1b]">{TEXTOS.O_TITULO}</h3>
 
           {enUsoError && (
-            <p className="text-sm text-amber-900 bg-amber-50 border border-amber-300 rounded-lg px-3.5 py-2.5">
+            <p className="text-sm text-[#121212] bg-[#d4b46a]/25 border border-[#b8913f] rounded-lg px-3.5 py-2.5">
               {enUsoError}
             </p>
           )}
@@ -234,22 +234,22 @@ export default function MisDatosModal({
 
             return (
               <div key={key} className="space-y-2">
-                <p className="text-sm font-semibold text-[#14201E]">{label}</p>
+                <p className="text-sm font-semibold text-[#121212]">{label}</p>
                 <div className="flex flex-wrap gap-2">
                   {visible.map((opt) => {
                     const isAlwaysTask = key === 'tarea' && siempreSet.has(normalizeText(opt));
                     return (
                       <div
                         key={opt}
-                        className="inline-flex items-center gap-1.5 min-h-[44px] px-3 py-1.5 rounded-lg border border-[#DCE4E0] bg-[#FAFDFC] text-sm text-[#14201E]"
+                        className="inline-flex items-center gap-1.5 min-h-[44px] px-3 py-1.5 rounded-lg border border-[#dcd2bf] bg-white text-sm text-[#121212]"
                       >
-                        <span>{opt}</span>
+                        <span className="break-words">{opt}</span>
                         {!isAlwaysTask && (
                           <button
                             type="button"
                             onClick={() => handleTryRemoveOption(key, label, opt)}
                             aria-label={`Quitar ${opt}`}
-                            className="min-h-[36px] min-w-[36px] flex items-center justify-center rounded-md text-[#5C706A] hover:text-red-700 hover:bg-red-50 transition-colors"
+                            className="min-h-[36px] min-w-[36px] flex items-center justify-center rounded-md text-[#5e5a52] hover:text-red-700 hover:bg-red-50 transition-colors shrink-0"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
@@ -263,7 +263,7 @@ export default function MisDatosModal({
                     <button
                       type="button"
                       onClick={() => onRecoverAlwaysOptions(key)}
-                      className="min-h-[44px] px-3 py-1.5 rounded-lg text-sm font-medium text-[#005448] hover:bg-[#EDF3F0] transition-colors"
+                      className="min-h-[44px] px-3 py-1.5 rounded-lg text-sm font-semibold text-[#1e1d1b] border border-[#b8913f] hover:bg-[#ede6d8] transition-colors"
                     >
                       {TEXTOS.O_RECUPERAR}
                     </button>
@@ -277,15 +277,15 @@ export default function MisDatosModal({
             const items = state.opcionesPropias[key];
             return (
               <div key={key} className="space-y-2">
-                <p className="text-sm font-semibold text-[#14201E]">{label}</p>
+                <p className="text-sm font-semibold text-[#121212]">{label}</p>
                 {items.length === 0 ? (
-                  <p className="text-sm text-[#4A5D58]">{TEXTOS.O_PETICIONES_VACIA}</p>
+                  <p className="text-sm text-[#5e5a52]">{TEXTOS.O_PETICIONES_VACIA}</p>
                 ) : (
                   <div className="space-y-2">
                     {items.map((pet) => (
                       <div
                         key={pet}
-                        className="flex items-center justify-between gap-3 min-h-[44px] px-3 py-2 rounded-lg border border-[#DCE4E0] bg-[#FAFDFC] text-sm text-[#14201E]"
+                        className="flex items-center justify-between gap-3 min-h-[44px] px-3 py-2 rounded-lg border border-[#dcd2bf] bg-white text-sm text-[#121212]"
                       >
                         <span className="min-w-0 truncate" title={pet}>
                           {getShortPeticionTitle(pet)}
@@ -301,7 +301,7 @@ export default function MisDatosModal({
                             })
                           }
                           aria-label={`Quitar ${getShortPeticionTitle(pet)}`}
-                          className="min-h-[36px] min-w-[36px] flex items-center justify-center rounded-md text-[#5C706A] hover:text-red-700 hover:bg-red-50 transition-colors shrink-0"
+                          className="min-h-[36px] min-w-[36px] flex items-center justify-center rounded-md text-[#5e5a52] hover:text-red-700 hover:bg-red-50 transition-colors shrink-0"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>

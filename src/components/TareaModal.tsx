@@ -63,7 +63,6 @@ export default function TareaModal({
         }
   );
 
-  // R3: si es tarea nueva, la fecha propuesta cambia al cambiar Tarea hasta que la persona la toque a mano
   const [fechaTouchedManually, setFechaTouchedManually] = useState<boolean>(
     Boolean(existingTarea)
   );
@@ -127,7 +126,7 @@ export default function TareaModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="min-h-[44px] px-5 py-2 rounded-lg bg-[#005448] text-white text-sm font-semibold hover:bg-[#004238] transition-colors"
+                className="min-h-[44px] px-5 py-2 rounded-lg bg-[#1e1d1b] text-[#fbfaf7] text-sm font-semibold hover:bg-[#2e2c29] transition-colors"
               >
                 {TEXTOS.H_CERRAR}
               </button>
@@ -137,14 +136,14 @@ export default function TareaModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="min-h-[44px] px-4 py-2 rounded-lg border border-[#CBD7D2] bg-white text-sm font-medium text-[#14201E] hover:bg-[#F3F8F6] transition-colors"
+                className="min-h-[44px] px-4 py-2 rounded-lg border border-[#dcd2bf] bg-[#fbfaf7] text-sm font-medium text-[#121212] hover:bg-[#ede6d8] transition-colors"
               >
                 {TEXTOS.C_CANCELAR}
               </button>
               <button
                 type="button"
                 onClick={() => onSave(draft, isNew)}
-                className="min-h-[44px] px-5 py-2 rounded-lg bg-[#005448] text-white text-sm font-semibold hover:bg-[#004238] transition-colors"
+                className="min-h-[44px] px-5 py-2 rounded-lg bg-[#1e1d1b] text-[#fbfaf7] text-sm font-semibold hover:bg-[#2e2c29] transition-colors"
               >
                 {TEXTOS.C_GUARDAR}
               </button>
@@ -166,7 +165,7 @@ export default function TareaModal({
           />
 
           <div className="space-y-1.5">
-            <label htmlFor="tarea-detalle" className="block text-sm font-semibold text-[#14201E]">
+            <label htmlFor="tarea-detalle" className="block text-sm font-semibold text-[#121212]">
               Detalle
             </label>
             <input
@@ -175,16 +174,16 @@ export default function TareaModal({
               disabled={readOnly}
               value={draft.detalle}
               onChange={(e) => setDraft((d) => ({ ...d, detalle: e.target.value }))}
-              className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-[#B5C6BF] text-base text-[#14201E] bg-white disabled:bg-[#F3F6F5] focus:border-[#005448]"
+              className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-[#a39c8e] text-base text-[#121212] bg-white disabled:bg-[#ede6d8]/50 focus:border-[#b8913f]"
             />
           </div>
 
           <div className="space-y-2">
-            <span className="block text-sm font-semibold text-[#14201E]">
+            <span className="block text-sm font-semibold text-[#121212]">
               Para qué publicación
             </span>
             {publicaciones.length === 0 ? (
-              <p className="text-sm text-[#4A5D58]">
+              <p className="text-sm text-[#5e5a52]">
                 Todavía no hay publicaciones en el calendario.
               </p>
             ) : (
@@ -199,10 +198,10 @@ export default function TareaModal({
                       disabled={readOnly}
                       aria-pressed={selected}
                       onClick={() => handlePublicacionToggle(pub.codigo)}
-                      className={`min-h-[44px] w-full text-left px-3.5 py-2 rounded-lg border text-sm transition-colors ${
+                      className={`min-h-[44px] w-full text-left px-3.5 py-2 rounded-lg border text-sm break-words transition-colors ${
                         selected
-                          ? 'bg-[#005448] text-white border-[#005448] font-medium'
-                          : 'bg-white text-[#14201E] border-[#CBD7D2] hover:border-[#005448]/60 hover:bg-[#F3F8F6]'
+                          ? 'bg-[#1e1d1b] text-[#fbfaf7] border-[#b8913f] font-medium'
+                          : 'bg-[#fbfaf7] text-[#121212] border-[#dcd2bf] hover:border-[#b8913f] hover:bg-[#ede6d8]'
                       } disabled:opacity-75 disabled:cursor-default`}
                     >
                       {label}
@@ -214,7 +213,7 @@ export default function TareaModal({
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="tarea-fecha" className="block text-sm font-semibold text-[#14201E]">
+            <label htmlFor="tarea-fecha" className="block text-sm font-semibold text-[#121212]">
               Fecha límite
             </label>
             <div className="flex flex-wrap items-center gap-2">
@@ -224,13 +223,13 @@ export default function TareaModal({
                 disabled={readOnly}
                 value={draft.fechaLimite}
                 onChange={(e) => handleFechaChange(e.target.value)}
-                className="min-h-[44px] px-3 py-2 rounded-lg border border-[#B5C6BF] text-base text-[#14201E] bg-white tabular-nums disabled:bg-[#F3F6F5] focus:border-[#005448]"
+                className="min-h-[44px] px-3 py-2 rounded-lg border border-[#a39c8e] text-base text-[#121212] bg-white tabular-nums disabled:bg-[#ede6d8]/50 focus:border-[#b8913f]"
               />
               {!readOnly && draft.fechaLimite && (
                 <button
                   type="button"
                   onClick={() => handleFechaChange('')}
-                  className="min-h-[44px] px-3.5 py-2 rounded-lg border border-[#CBD7D2] bg-white text-sm font-medium text-[#4A5D58] hover:text-[#14201E] hover:bg-[#F3F8F6] transition-colors"
+                  className="min-h-[44px] px-3.5 py-2 rounded-lg border border-[#dcd2bf] bg-[#fbfaf7] text-sm font-medium text-[#5e5a52] hover:text-[#121212] hover:bg-[#ede6d8] transition-colors"
                 >
                   Quitar fecha
                 </button>
@@ -254,7 +253,7 @@ export default function TareaModal({
           <div className="space-y-1.5">
             <label
               htmlFor="tarea-responsable"
-              className="block text-sm font-semibold text-[#14201E]"
+              className="block text-sm font-semibold text-[#121212]"
             >
               Responsable
             </label>
@@ -265,17 +264,17 @@ export default function TareaModal({
               placeholder={TEXTOS.TA_RESPONSABLE_AYUDA}
               value={draft.responsable}
               onChange={(e) => setDraft((d) => ({ ...d, responsable: e.target.value }))}
-              className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-[#B5C6BF] text-base text-[#14201E] bg-white disabled:bg-[#F3F6F5] focus:border-[#005448]"
+              className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-[#a39c8e] text-base text-[#121212] bg-white disabled:bg-[#ede6d8]/50 focus:border-[#b8913f]"
             />
           </div>
 
           {isListaCalidad && (
-            <div className="rounded-lg border border-[#DCE4E0] bg-[#FAFDFC] p-3.5 space-y-3">
+            <div className="rounded-lg border border-[#dcd2bf] bg-[#ede6d8]/45 p-3.5 space-y-3">
               <button
                 type="button"
                 aria-expanded={showCalidad}
                 onClick={() => setShowCalidad((v) => !v)}
-                className="min-h-[44px] w-full flex items-center justify-between gap-2 text-left text-sm font-semibold text-[#005448]"
+                className="min-h-[44px] w-full flex items-center justify-between gap-2 text-left text-sm font-semibold text-[#1e1d1b]"
               >
                 <span>{TEXTOS.TA_CALIDAD_BOTON}</span>
                 {showCalidad ? (
@@ -285,22 +284,22 @@ export default function TareaModal({
                 )}
               </button>
               {showCalidad && (
-                <div className="space-y-3 pt-1 border-t border-[#E4EBE8]">
-                  <pre className="whitespace-pre-wrap font-sans text-sm text-[#14201E] leading-relaxed">
+                <div className="space-y-3 pt-1 border-t border-[#dcd2bf]">
+                  <pre className="whitespace-pre-wrap font-sans text-sm text-[#121212] leading-relaxed">
                     {TEXTOS.TA_CALIDAD}
                   </pre>
-                  <p className="text-sm font-semibold text-[#005448]">{TEXTOS.TA_CALIDAD_FINAL}</p>
+                  <p className="text-sm font-semibold text-[#1e1d1b]">{TEXTOS.TA_CALIDAD_FINAL}</p>
                 </div>
               )}
             </div>
           )}
 
           {!readOnly && !isNew && onDelete && (
-            <div className="pt-2 border-t border-[#EDF2EF]">
+            <div className="pt-2 border-t border-[#dcd2bf]">
               <button
                 type="button"
                 onClick={() => setConfirmDelete(true)}
-                className="min-h-[44px] px-3 py-2 rounded-lg text-sm font-medium text-[#6B7A75] hover:text-red-700 hover:bg-red-50 transition-colors"
+                className="min-h-[44px] px-3 py-2 rounded-lg text-sm font-medium text-[#5e5a52] hover:text-red-700 hover:bg-red-50 transition-colors"
               >
                 {TEXTOS.TA_BORRAR}
               </button>

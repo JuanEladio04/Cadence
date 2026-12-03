@@ -1,7 +1,14 @@
 'use client';
 
 import React, { useState } from 'react';
-import { AlertTriangle, Sparkles, Table2, LayoutGrid, SlidersHorizontal, RefreshCw } from 'lucide-react';
+import {
+  AlertTriangle,
+  LayoutGrid,
+  RefreshCw,
+  SlidersHorizontal,
+  Sparkles,
+  Table2,
+} from 'lucide-react';
 import type {
   AppState,
   AvisoItem,
@@ -99,7 +106,7 @@ export default function CalendarioTab({
     <section className="space-y-5" aria-label="Calendario">
       {/* Cabecera de la pestaña */}
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-        <h2 className="text-xl sm:text-2xl font-bold text-[#005448] tracking-tight">
+        <h2 className="text-xl sm:text-2xl font-bold text-[#1e1d1b] tracking-tight break-words">
           {titulo}
         </h2>
 
@@ -109,9 +116,9 @@ export default function CalendarioTab({
               type="button"
               onClick={onOpenArrancar}
               title={TEXTOS.A_BOTON_AYUDA}
-              className="min-h-[44px] px-3.5 py-2 rounded-lg border border-[#005448] bg-white text-sm font-semibold text-[#005448] hover:bg-[#EDF3F0] transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0"
+              className="min-h-[44px] px-3.5 py-2 rounded-lg border border-[#b8913f] bg-[#fbfaf7] text-sm font-semibold text-[#121212] hover:bg-[#ede6d8] transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0"
             >
-              <RefreshCw className="w-4 h-4 shrink-0" />
+              <RefreshCw className="w-4 h-4 shrink-0 text-[#b8913f]" />
               <span>{TEXTOS.A_BOTON}</span>
             </button>
           )}
@@ -119,25 +126,25 @@ export default function CalendarioTab({
             <button
               type="button"
               onClick={onOpenMisDatos}
-              className="min-h-[44px] px-3.5 py-2 rounded-lg border border-[#CBD7D2] bg-white text-sm font-medium text-[#14201E] hover:bg-[#F3F8F6] transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0"
+              className="min-h-[44px] px-3.5 py-2 rounded-lg border border-[#dcd2bf] bg-[#fbfaf7] text-sm font-medium text-[#121212] hover:bg-[#ede6d8] transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0"
             >
-              <SlidersHorizontal className="w-4 h-4 shrink-0" />
+              <SlidersHorizontal className="w-4 h-4 shrink-0 text-[#5e5a52]" />
               <span>{TEXTOS.MD_TITULO}</span>
             </button>
           )}
           <button
             type="button"
             onClick={() => setViewMode((m) => (m === 'tarjetas' ? 'tabla' : 'tarjetas'))}
-            className="min-h-[44px] px-3.5 py-2 rounded-lg border border-[#CBD7D2] bg-white text-sm font-medium text-[#14201E] hover:bg-[#F3F8F6] transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0"
+            className="min-h-[44px] px-3.5 py-2 rounded-lg border border-[#dcd2bf] bg-[#fbfaf7] text-sm font-medium text-[#121212] hover:bg-[#ede6d8] transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0"
           >
             {viewMode === 'tarjetas' ? (
               <>
-                <Table2 className="w-4 h-4 shrink-0" />
+                <Table2 className="w-4 h-4 shrink-0 text-[#5e5a52]" />
                 <span>{TEXTOS.G_TABLA}</span>
               </>
             ) : (
               <>
-                <LayoutGrid className="w-4 h-4 shrink-0" />
+                <LayoutGrid className="w-4 h-4 shrink-0 text-[#5e5a52]" />
                 <span>{TEXTOS.G_TARJETAS}</span>
               </>
             )}
@@ -147,12 +154,12 @@ export default function CalendarioTab({
 
       {/* Franja de fin de ciclo */}
       {isCycleEnded && (
-        <div className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <p className="text-sm font-medium text-amber-950">{TEXTOS.A_FRANJA}</p>
+        <div className="rounded-xl border border-[#b8913f] bg-[#d4b46a]/20 px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <p className="text-sm font-medium text-[#121212]">{TEXTOS.A_FRANJA}</p>
           <button
             type="button"
             onClick={onOpenArrancar}
-            className="min-h-[44px] px-4 py-2 rounded-lg bg-[#005448] text-white text-sm font-semibold hover:bg-[#004238] transition-colors whitespace-nowrap shrink-0"
+            className="min-h-[44px] px-4 py-2 rounded-lg bg-[#1e1d1b] text-[#fbfaf7] text-sm font-semibold hover:bg-[#2e2c29] transition-colors whitespace-nowrap shrink-0"
           >
             {TEXTOS.A_BOTON}
           </button>
@@ -160,16 +167,16 @@ export default function CalendarioTab({
       )}
 
       {/* Ayuda */}
-      <p className="text-sm text-[#3F514C] leading-relaxed">{TEXTOS.C_AYUDA}</p>
+      <p className="text-sm text-[#5e5a52] leading-relaxed">{TEXTOS.C_AYUDA}</p>
 
       {/* Recuadro Mi 60/30/10 compacto */}
-      <div className="rounded-xl border border-[#DCE4E0] bg-white px-4 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+      <div className="rounded-xl border border-[#dcd2bf] bg-white px-4 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-2">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-          <span className="font-semibold text-[#005448]">{TEXTOS.C_6030_TITULO}:</span>
+          <span className="font-bold text-[#1e1d1b]">{TEXTOS.C_6030_TITULO}:</span>
           {resumen6030.total === 0 ? (
-            <span className="text-[#5C706A]">Sin publicaciones todavía</span>
+            <span className="text-[#5e5a52]">Sin publicaciones todavía</span>
           ) : (
-            <span className="text-[#14201E] tabular-nums">
+            <span className="text-[#121212] tabular-nums">
               Valor: <strong>{resumen6030.valor}</strong> ({resumen6030.pctValor} %) · Conexión:{' '}
               <strong>{resumen6030.conexion}</strong> ({resumen6030.pctConexion} %) · Venta:{' '}
               <strong>{resumen6030.venta}</strong> ({resumen6030.pctVenta} %) · Total:{' '}
@@ -177,14 +184,14 @@ export default function CalendarioTab({
             </span>
           )}
         </div>
-        <p className="text-xs text-[#4A5D58]">{TEXTOS.C_6030_GUIA}</p>
+        <p className="text-xs text-[#5e5a52]">{TEXTOS.C_6030_GUIA}</p>
       </div>
 
       {/* Recuadro de avisos */}
       {!readOnly && avisos.length > 0 && (
-        <div className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 space-y-2">
-          <div className="flex items-center gap-2 text-sm font-semibold text-amber-950">
-            <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0" />
+        <div className="rounded-xl border border-[#b8913f] bg-[#d4b46a]/20 px-4 py-3 space-y-2">
+          <div className="flex items-center gap-2 text-sm font-semibold text-[#121212]">
+            <AlertTriangle className="w-4 h-4 text-[#b8913f] shrink-0" />
             <span>{TEXTOS.C_AVISOS}</span>
           </div>
           <ul className="space-y-1">
@@ -193,7 +200,7 @@ export default function CalendarioTab({
                 <button
                   type="button"
                   onClick={() => handleAvisoClick(av)}
-                  className="text-left text-sm text-amber-900 hover:underline py-1 min-h-[36px]"
+                  className="text-left text-sm text-[#121212] hover:underline py-1 min-h-[36px] break-words"
                 >
                   {av.mensaje}
                 </button>
@@ -205,8 +212,8 @@ export default function CalendarioTab({
 
       {viewMode === 'tarjetas' ? (
         <>
-          {/* Botones de semanas */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
+          {/* Botones de semanas (sin solapamiento ni recorte en móvil) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
             {([1, 2, 3, 4] as SemanaNum[]).map((s) => {
               const { startISO, endISO } = getWeekBounds(lunesInicio, s);
               const isSelected = selectedWeek === s;
@@ -222,26 +229,24 @@ export default function CalendarioTab({
                   onClick={() => onSelectWeek(s)}
                   className={`min-h-[48px] px-3.5 py-2.5 rounded-xl border text-left transition-colors flex items-center justify-between gap-2 ${
                     isSelected
-                      ? 'bg-[#005448] text-white border-[#005448]'
-                      : 'bg-white text-[#14201E] border-[#CBD7D2] hover:border-[#005448]/60 hover:bg-[#F3F8F6]'
+                      ? 'bg-[#1e1d1b] text-[#fbfaf7] border-[#b8913f]'
+                      : 'bg-white text-[#121212] border-[#dcd2bf] hover:border-[#b8913f] hover:bg-[#ede6d8]/60'
                   }`}
                 >
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2">
-                      {isTodayWeek && (
-                        <span
-                          aria-label="Semana actual"
-                          className={`w-2.5 h-2.5 rounded-full shrink-0 ${
-                            isSelected ? 'bg-white' : 'bg-[#005448]'
-                          }`}
-                        />
-                      )}
-                      <span className="text-sm font-semibold truncate">{label}</span>
-                    </div>
+                  <div className="min-w-0 flex items-center gap-2">
+                    {isTodayWeek && (
+                      <span
+                        aria-label="Semana actual"
+                        className={`w-2.5 h-2.5 rounded-full shrink-0 ${
+                          isSelected ? 'bg-[#d4b46a]' : 'bg-[#b8913f]'
+                        }`}
+                      />
+                    )}
+                    <span className="text-sm font-semibold leading-snug break-words">{label}</span>
                   </div>
                   <span
                     className={`text-xs font-semibold tabular-nums shrink-0 ${
-                      isSelected ? 'text-white/90' : 'text-[#4A5D58]'
+                      isSelected ? 'text-[#d4b46a]' : 'text-[#5e5a52]'
                     }`}
                   >
                     {count}
@@ -272,16 +277,18 @@ export default function CalendarioTab({
                   return (
                     <div
                       key={codigo}
-                      className={`rounded-xl bg-[#FAFDFC] p-4 flex flex-col justify-between min-h-[140px] ${
-                        esHoy ? 'border-2 border-[#005448]' : 'border border-[#E4EBE8]'
+                      className={`rounded-xl bg-[#ede6d8]/35 p-4 flex flex-col justify-between min-h-[140px] ${
+                        esHoy ? 'border-2 border-[#b8913f]' : 'border border-[#dcd2bf]'
                       }`}
                     >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-sm font-semibold capitalize text-[#4A5D58]">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="text-sm font-semibold capitalize text-[#5e5a52]">
                           {headerDayText}
                         </span>
                         {esHoy && (
-                          <span className="text-xs font-bold text-[#005448]">{TEXTOS.C_HOY}</span>
+                          <span className="text-xs font-bold text-[#121212] bg-[#d4b46a]/40 border border-[#b8913f] rounded px-1.5 py-0.5">
+                            {TEXTOS.C_HOY}
+                          </span>
                         )}
                       </div>
                     </div>
@@ -293,79 +300,85 @@ export default function CalendarioTab({
                     key={codigo}
                     type="button"
                     onClick={() => onOpenHueco(codigo)}
-                    className={`rounded-xl bg-white p-4 text-left flex flex-col justify-between min-h-[140px] transition-colors hover:bg-[#F3F8F6] ${
+                    className={`rounded-xl bg-white p-4 text-left flex flex-col justify-between min-h-[140px] transition-colors hover:bg-[#ede6d8]/50 ${
                       esHoy
-                        ? 'border-2 border-[#005448]'
-                        : 'border border-dashed border-[#C7D4CE] hover:border-[#005448]'
+                        ? 'border-2 border-[#b8913f]'
+                        : 'border border-dashed border-[#a39c8e] hover:border-[#b8913f]'
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-2 w-full">
-                      <span className="text-sm font-semibold capitalize text-[#14201E]">
+                    <div className="flex flex-wrap items-center justify-between gap-2 w-full">
+                      <span className="text-sm font-semibold capitalize text-[#121212]">
                         {headerDayText}
                       </span>
                       {esHoy && (
-                        <span className="text-xs font-bold text-[#005448]">{TEXTOS.C_HOY}</span>
+                        <span className="text-xs font-bold text-[#121212] bg-[#d4b46a]/40 border border-[#b8913f] rounded px-1.5 py-0.5">
+                          {TEXTOS.C_HOY}
+                        </span>
                       )}
                     </div>
-                    <span className="text-sm font-medium text-[#005448]">{TEXTOS.C_VACIA}</span>
+                    <span className="text-sm font-medium text-[#1e1d1b]">{TEXTOS.C_VACIA}</span>
                   </button>
                 );
               }
 
               const estadoColorClass =
                 estado === TEXTOS.C_ESTADO_LISTA
-                  ? 'text-emerald-800 bg-emerald-50 border-emerald-200'
+                  ? 'text-[#121212] bg-[#d4b46a]/35 border-[#b8913f]'
                   : estado === TEXTOS.C_ESTADO_EN_MARCHA
-                    ? 'text-sky-900 bg-sky-50 border-sky-200'
-                    : 'text-[#3F514C] bg-[#F1F5F3] border-[#DCE4E0]';
+                    ? 'text-[#121212] bg-[#ede6d8] border-[#a39c8e]'
+                    : 'text-[#5e5a52] bg-[#fbfaf7] border-[#dcd2bf]';
 
               return (
                 <button
                   key={codigo}
                   type="button"
                   onClick={() => onOpenHueco(codigo)}
-                  className={`rounded-xl bg-white p-4 text-left flex flex-col justify-between gap-3 min-h-[168px] transition-colors hover:bg-[#FAFDFC] ${
+                  className={`rounded-xl bg-white p-4 text-left flex flex-col justify-between gap-3 min-h-[168px] transition-colors hover:bg-[#ede6d8]/35 ${
                     esHoy
-                      ? 'border-2 border-[#005448]'
+                      ? 'border-2 border-[#b8913f]'
                       : incompleta
-                        ? 'border border-amber-400'
-                        : 'border border-[#DCE4E0] hover:border-[#005448]/60'
+                        ? 'border-2 border-[#c9a24d]'
+                        : 'border border-[#dcd2bf] hover:border-[#b8913f]'
                   }`}
                 >
-                  <div className="space-y-2 w-full">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-sm font-semibold capitalize text-[#005448]">
+                  <div className="space-y-2 w-full min-w-0">
+                    <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                      <span className="text-sm font-bold capitalize text-[#1e1d1b]">
                         {headerDayText}
                       </span>
                       <div className="flex items-center gap-2 shrink-0">
                         {esHoy && (
-                          <span className="text-xs font-bold text-[#005448]">{TEXTOS.C_HOY}</span>
+                          <span className="text-xs font-bold text-[#121212] bg-[#d4b46a]/40 border border-[#b8913f] rounded px-1.5 py-0.5">
+                            {TEXTOS.C_HOY}
+                          </span>
                         )}
                         {h.horaPrevista.trim() && (
-                          <span className="text-xs font-medium text-[#4A5D58] tabular-nums">
+                          <span className="text-xs font-medium text-[#5e5a52] tabular-nums">
                             {h.horaPrevista.trim()}
                           </span>
                         )}
                       </div>
                     </div>
 
-                    <div className="text-sm font-semibold text-[#14201E]">
+                    <div className="text-sm font-semibold text-[#121212] break-words">
                       {[h.canal, h.tipo].filter(Boolean).join(' · ') || 'Sin canal ni tipo'}
                     </div>
 
                     {h.objetivo && (
-                      <div className="text-xs text-[#4A5D58]">{h.objetivo}</div>
+                      <div className="text-xs text-[#5e5a52] break-words">{h.objetivo}</div>
                     )}
 
                     {h.tema.trim() && (
-                      <p className="text-sm text-[#2A3935] line-clamp-2">{h.tema.trim()}</p>
+                      <p className="text-sm text-[#1e1d1b] line-clamp-2 break-words">
+                        {h.tema.trim()}
+                      </p>
                     )}
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#EDF2EF] w-full">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#ede6d8] w-full">
                     {incompleta ? (
-                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-amber-800">
-                        <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#8c671f]">
+                        <AlertTriangle className="w-3.5 h-3.5 shrink-0 text-[#b8913f]" />
                         <span>{TEXTOS.C_AVISO_R1_MARCA}</span>
                       </span>
                     ) : estado ? (
@@ -379,7 +392,7 @@ export default function CalendarioTab({
                     )}
 
                     {progreso.total > 0 && (
-                      <span className="text-xs font-medium text-[#4A5D58] tabular-nums">
+                      <span className="text-xs font-medium text-[#5e5a52] tabular-nums">
                         {formatCProgreso(progreso.hechas, progreso.total)}
                       </span>
                     )}
@@ -394,9 +407,9 @@ export default function CalendarioTab({
             <button
               type="button"
               onClick={() => onCopyWeekForAI(selectedWeek)}
-              className="min-h-[44px] px-4 py-2 rounded-lg border border-[#005448] bg-white text-sm font-semibold text-[#005448] hover:bg-[#EDF3F0] transition-colors inline-flex items-center gap-2"
+              className="min-h-[44px] px-4 py-2 rounded-lg border border-[#b8913f] bg-[#fbfaf7] text-sm font-semibold text-[#121212] hover:bg-[#ede6d8] transition-colors inline-flex items-center gap-2"
             >
-              <Sparkles className="w-4 h-4 shrink-0" />
+              <Sparkles className="w-4 h-4 shrink-0 text-[#b8913f]" />
               <span>{TEXTOS.IA_SEMANA}</span>
             </button>
           </div>
@@ -413,42 +426,42 @@ export default function CalendarioTab({
             return (
               <div
                 key={sem}
-                className="rounded-xl border border-[#DCE4E0] bg-white overflow-hidden"
+                className="rounded-xl border border-[#dcd2bf] bg-white overflow-hidden"
               >
-                <div className="px-4 py-3 bg-[#FAFDFC] border-b border-[#E4EBE8] font-semibold text-sm text-[#005448]">
+                <div className="px-4 py-3 bg-[#ede6d8] border-b border-[#dcd2bf] font-bold text-sm text-[#1e1d1b]">
                   {formatCSemana(sem, formatShortDateEs(startISO), formatShortDateEs(endISO))}
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse text-sm">
                     <thead>
-                      <tr className="border-b border-[#E4EBE8] bg-[#F5F8F7] text-xs font-semibold text-[#3F514C]">
-                        <th className="sticky left-0 z-20 bg-[#F5F8F7] px-3 py-2.5 whitespace-nowrap">
+                      <tr className="border-b border-[#dcd2bf] bg-[#ede6d8] text-xs font-semibold text-[#1e1d1b]">
+                        <th className="sticky left-0 z-20 bg-[#ede6d8] px-3 py-2.5 whitespace-nowrap box-border w-[82px] min-w-[82px] max-w-[82px]">
                           Semana
                         </th>
-                        <th className="sticky left-[68px] z-20 bg-[#F5F8F7] px-3 py-2.5 whitespace-nowrap">
+                        <th className="sticky left-[82px] z-20 bg-[#ede6d8] px-3 py-2.5 whitespace-nowrap box-border w-[92px] min-w-[92px] max-w-[92px]">
                           Fecha
                         </th>
-                        <th className="sticky left-[138px] z-20 bg-[#F5F8F7] px-3 py-2.5 whitespace-nowrap border-r border-[#E4EBE8]">
+                        <th className="sticky left-[174px] z-20 bg-[#ede6d8] px-3 py-2.5 whitespace-nowrap box-border w-[108px] min-w-[108px] max-w-[108px] border-r border-[#dcd2bf]">
                           Día
                         </th>
                         <th className="px-3 py-2.5 whitespace-nowrap min-w-[130px]">Canal</th>
                         <th className="px-3 py-2.5 whitespace-nowrap min-w-[120px]">Tipo</th>
-                        <th className="px-3 py-2.5 whitespace-nowrap min-w-[175px]">Objetivo</th>
-                        <th className="px-3 py-2.5 whitespace-nowrap min-w-[140px]">Enfoque</th>
-                        <th className="px-3 py-2.5 whitespace-nowrap min-w-[130px]">Formato</th>
-                        <th className="px-3 py-2.5 whitespace-nowrap min-w-[100px]">
+                        <th className="px-3 py-2.5 whitespace-nowrap min-w-[180px]">Objetivo</th>
+                        <th className="px-3 py-2.5 whitespace-nowrap min-w-[145px]">Enfoque</th>
+                        <th className="px-3 py-2.5 whitespace-nowrap min-w-[135px]">Formato</th>
+                        <th className="px-3 py-2.5 whitespace-nowrap min-w-[105px]">
                           Hora prevista
                         </th>
-                        <th className="px-3 py-2.5 whitespace-nowrap min-w-[200px]">Tema o pieza</th>
-                        <th className="px-3 py-2.5 whitespace-nowrap min-w-[170px]">
+                        <th className="px-3 py-2.5 whitespace-nowrap min-w-[205px]">Tema o pieza</th>
+                        <th className="px-3 py-2.5 whitespace-nowrap min-w-[175px]">
                           Dónde está (biblioteca)
                         </th>
-                        <th className="px-3 py-2.5 whitespace-nowrap min-w-[150px]">
+                        <th className="px-3 py-2.5 whitespace-nowrap min-w-[155px]">
                           Fecha que importa
                         </th>
-                        <th className="px-3 py-2.5 whitespace-nowrap min-w-[110px]">Estado</th>
+                        <th className="px-3 py-2.5 whitespace-nowrap min-w-[115px]">Estado</th>
                         {!readOnly && (
-                          <th className="px-3 py-2.5 whitespace-nowrap min-w-[130px]">Acción</th>
+                          <th className="px-3 py-2.5 whitespace-nowrap min-w-[135px]">Acción</th>
                         )}
                       </tr>
                     </thead>
@@ -459,25 +472,25 @@ export default function CalendarioTab({
                         const estado = getEstadoPublicacion(h, state.tareas);
                         const isPub = esPublicacion(h);
                         const esHoy = meta.fechaISO !== '' && meta.fechaISO === todayISO;
-                        const rowBg = esHoy ? 'bg-[#F0F7F4]' : 'bg-white';
+                        const rowBg = esHoy ? 'bg-[#f4ebd9]' : 'bg-[#fbfaf7]';
 
                         return (
                           <tr
                             key={codigo}
-                            className={`border-b border-[#EDF2EF] last:border-b-0 ${rowBg}`}
+                            className={`border-b border-[#ede6d8] last:border-b-0 ${rowBg}`}
                           >
                             <td
-                              className={`sticky left-0 z-10 ${rowBg} px-3 py-2 whitespace-nowrap tabular-nums text-xs text-[#4A5D58] w-[68px] min-w-[68px]`}
+                              className={`sticky left-0 z-10 ${rowBg} px-3 py-2 whitespace-nowrap tabular-nums text-xs text-[#5e5a52] box-border w-[82px] min-w-[82px] max-w-[82px]`}
                             >
                               S{meta.semana}
                             </td>
                             <td
-                              className={`sticky left-[68px] z-10 ${rowBg} px-3 py-2 whitespace-nowrap tabular-nums text-xs text-[#4A5D58] w-[70px] min-w-[70px]`}
+                              className={`sticky left-[82px] z-10 ${rowBg} px-3 py-2 whitespace-nowrap tabular-nums text-xs text-[#5e5a52] box-border w-[92px] min-w-[92px] max-w-[92px]`}
                             >
                               {meta.fechaCorta || '—'}
                             </td>
                             <td
-                              className={`sticky left-[138px] z-10 ${rowBg} px-3 py-2 whitespace-nowrap capitalize font-medium text-[#14201E] border-r border-[#E4EBE8] min-w-[90px]`}
+                              className={`sticky left-[174px] z-10 ${rowBg} px-3 py-2 whitespace-nowrap capitalize font-medium text-[#121212] border-r border-[#dcd2bf] box-border w-[108px] min-w-[108px] max-w-[108px]`}
                             >
                               {meta.diaLabel}
                             </td>
@@ -490,7 +503,7 @@ export default function CalendarioTab({
                                 onChange={(e) =>
                                   onUpdateHuecoInline({ ...h, canal: e.target.value })
                                 }
-                                className="w-full min-h-[38px] px-2 rounded border border-[#CBD7D2] bg-white text-sm disabled:bg-[#F3F6F5]"
+                                className="w-full min-h-[38px] px-2 rounded border border-[#a39c8e] bg-white text-sm text-[#121212] disabled:bg-[#ede6d8]/50"
                               >
                                 <option value="">—</option>
                                 {canales.map((c) => (
@@ -512,7 +525,7 @@ export default function CalendarioTab({
                                     tipo: e.target.value as TipoPublicacion | '',
                                   })
                                 }
-                                className="w-full min-h-[38px] px-2 rounded border border-[#CBD7D2] bg-white text-sm disabled:bg-[#F3F6F5]"
+                                className="w-full min-h-[38px] px-2 rounded border border-[#a39c8e] bg-white text-sm text-[#121212] disabled:bg-[#ede6d8]/50"
                               >
                                 <option value="">—</option>
                                 {TIPOS_FIJOS.map((t) => (
@@ -534,7 +547,7 @@ export default function CalendarioTab({
                                     objetivo: e.target.value as ObjetivoPublicacion | '',
                                   })
                                 }
-                                className="w-full min-h-[38px] px-2 rounded border border-[#CBD7D2] bg-white text-sm disabled:bg-[#F3F6F5]"
+                                className="w-full min-h-[38px] px-2 rounded border border-[#a39c8e] bg-white text-sm text-[#121212] disabled:bg-[#ede6d8]/50"
                               >
                                 <option value="">—</option>
                                 {OBJETIVOS_FIJOS.map((o) => (
@@ -553,7 +566,7 @@ export default function CalendarioTab({
                                 onChange={(e) =>
                                   onUpdateHuecoInline({ ...h, enfoque: e.target.value })
                                 }
-                                className="w-full min-h-[38px] px-2 rounded border border-[#CBD7D2] bg-white text-sm disabled:bg-[#F3F6F5]"
+                                className="w-full min-h-[38px] px-2 rounded border border-[#a39c8e] bg-white text-sm text-[#121212] disabled:bg-[#ede6d8]/50"
                               >
                                 <option value="">—</option>
                                 {enfoques.map((enf) => (
@@ -572,7 +585,7 @@ export default function CalendarioTab({
                                 onChange={(e) =>
                                   onUpdateHuecoInline({ ...h, formato: e.target.value })
                                 }
-                                className="w-full min-h-[38px] px-2 rounded border border-[#CBD7D2] bg-white text-sm disabled:bg-[#F3F6F5]"
+                                className="w-full min-h-[38px] px-2 rounded border border-[#a39c8e] bg-white text-sm text-[#121212] disabled:bg-[#ede6d8]/50"
                               >
                                 <option value="">—</option>
                                 {formatos.map((f) => (
@@ -592,7 +605,7 @@ export default function CalendarioTab({
                                 onChange={(e) =>
                                   onUpdateHuecoInline({ ...h, horaPrevista: e.target.value })
                                 }
-                                className="w-full min-h-[38px] px-2 rounded border border-[#CBD7D2] bg-white text-sm disabled:bg-[#F3F6F5]"
+                                className="w-full min-h-[38px] px-2 rounded border border-[#a39c8e] bg-white text-sm text-[#121212] disabled:bg-[#ede6d8]/50"
                               />
                             </td>
 
@@ -605,7 +618,7 @@ export default function CalendarioTab({
                                 onChange={(e) =>
                                   onUpdateHuecoInline({ ...h, tema: e.target.value })
                                 }
-                                className="w-full min-h-[38px] px-2 rounded border border-[#CBD7D2] bg-white text-sm disabled:bg-[#F3F6F5]"
+                                className="w-full min-h-[38px] px-2 rounded border border-[#a39c8e] bg-white text-sm text-[#121212] disabled:bg-[#ede6d8]/50"
                               />
                             </td>
 
@@ -618,7 +631,7 @@ export default function CalendarioTab({
                                 onChange={(e) =>
                                   onUpdateHuecoInline({ ...h, dondeEsta: e.target.value })
                                 }
-                                className="w-full min-h-[38px] px-2 rounded border border-[#CBD7D2] bg-white text-sm disabled:bg-[#F3F6F5]"
+                                className="w-full min-h-[38px] px-2 rounded border border-[#a39c8e] bg-white text-sm text-[#121212] disabled:bg-[#ede6d8]/50"
                               />
                             </td>
 
@@ -631,11 +644,11 @@ export default function CalendarioTab({
                                 onChange={(e) =>
                                   onUpdateHuecoInline({ ...h, fechaImportante: e.target.value })
                                 }
-                                className="w-full min-h-[38px] px-2 rounded border border-[#CBD7D2] bg-white text-sm disabled:bg-[#F3F6F5]"
+                                className="w-full min-h-[38px] px-2 rounded border border-[#a39c8e] bg-white text-sm text-[#121212] disabled:bg-[#ede6d8]/50"
                               />
                             </td>
 
-                            <td className="px-3 py-2 whitespace-nowrap text-xs font-medium text-[#3F514C]">
+                            <td className="px-3 py-2 whitespace-nowrap text-xs font-medium text-[#5e5a52]">
                               {estado || '—'}
                             </td>
 
@@ -645,7 +658,7 @@ export default function CalendarioTab({
                                   <button
                                     type="button"
                                     onClick={() => onCreateTaskFromTable(codigo)}
-                                    className="min-h-[38px] px-3 py-1 rounded border border-[#005448] bg-white text-xs font-semibold text-[#005448] hover:bg-[#EDF3F0] transition-colors"
+                                    className="min-h-[38px] px-3 py-1 rounded border border-[#b8913f] bg-[#fbfaf7] text-xs font-semibold text-[#121212] hover:bg-[#ede6d8] transition-colors"
                                   >
                                     {TEXTOS.C_CREAR_TAREA}
                                   </button>
